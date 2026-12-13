@@ -1,0 +1,1443 @@
+{
+ "base": "0e25724b5fabd8ce8da06d08b68280a2bc6a6aca",
+ "pass": 132,
+ "fail": 0,
+ "measurements": {
+  "360": {
+   "list": {
+    "header": 48,
+    "sticky": 175,
+    "bar": 57,
+    "visibleTop": 223,
+    "visibleBottom": 583,
+    "full": 1,
+    "cardH": [
+     239,
+     306,
+     261
+    ]
+   },
+   "list_default": {
+    "touchN": 16,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map2d": {
+    "vpTop": 105,
+    "vpH": 452,
+    "vpBottom": 557,
+    "barTop": 583,
+    "markers": 52,
+    "bodyClass": "m-map",
+    "info": "1F 符合 53/53",
+    "scrollH": 640,
+    "innerH": 640
+   },
+   "map_2d_1f": {
+    "touchN": 11,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "d3": {
+    "stage": [
+     0,
+     105,
+     360,
+     496
+    ],
+    "pw": 279,
+    "union": {
+     "left": 12.2,
+     "top": 53.9,
+     "right": 12.1,
+     "bottom": 53.9
+    },
+    "min": 12.1,
+    "tags": {
+     "2F": {
+      "rect": [
+       20.7,
+       204.2,
+       65.6,
+       227.7
+      ],
+      "pad": {
+       "left": 20.7,
+       "top": 99.2,
+       "right": 294.4,
+       "bottom": 268.3
+      }
+     },
+     "1F": {
+      "rect": [
+       29.2,
+       310.9,
+       71.8,
+       335
+      ],
+      "pad": {
+       "left": 29.2,
+       "top": 205.9,
+       "right": 288.2,
+       "bottom": 161
+      }
+     }
+    },
+    "tagMin": 20.7
+   },
+   "map_3d": {
+    "touchN": 10,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "sweep": {
+    "n": 312,
+    "bad": 0,
+    "min": 12.002334594726562,
+    "worst": []
+   },
+   "drag": {
+    "rx": 68,
+    "rz": 22,
+    "transform": "rotateX(68deg) rotateZ(22deg)",
+    "minDuring": 12.1,
+    "minAfter": 12.1
+   },
+   "dragMin": 12
+  },
+  "390": {
+   "list": {
+    "header": 48,
+    "sticky": 175,
+    "bar": 57,
+    "visibleTop": 223,
+    "visibleBottom": 787,
+    "full": 2,
+    "cardH": [
+     243,
+     287,
+     243
+    ]
+   },
+   "list_default": {
+    "touchN": 19,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "list_women": {
+    "touchN": 19,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "list_search": {
+    "touchN": 19,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "list_cat_sheet": {
+    "touchN": 12,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "list_cat_selected": {
+    "touchN": 20,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "info_sheet": {
+    "touchN": 1,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map2d": {
+    "vpTop": 105,
+    "vpH": 656,
+    "vpBottom": 761,
+    "barTop": 787,
+    "markers": 52,
+    "bodyClass": "m-map",
+    "info": "1F 符合 53/53",
+    "scrollH": 844,
+    "innerH": 844
+   },
+   "map_2d_1f": {
+    "touchN": 11,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map_2d_2f": {
+    "touchN": 11,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map_marker": {
+    "touchN": 12,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map_filter_sheet": {
+    "touchN": 20,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map_locate": {
+    "touchN": 12,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "d3": {
+    "stage": [
+     0,
+     105,
+     390,
+     700
+    ],
+    "pw": 303.9,
+    "union": {
+     "left": 12.2,
+     "top": 148,
+     "right": 12.1,
+     "bottom": 148
+    },
+    "min": 12.1,
+    "tags": {
+     "2F": {
+      "rect": [
+       20.6,
+       302.3,
+       65.3,
+       325.7
+      ],
+      "pad": {
+       "left": 20.6,
+       "top": 197.3,
+       "right": 324.7,
+       "bottom": 374.3
+      }
+     },
+     "1F": {
+      "rect": [
+       30,
+       409,
+       72.3,
+       433
+      ],
+      "pad": {
+       "left": 30,
+       "top": 304,
+       "right": 317.7,
+       "bottom": 267
+      }
+     }
+    },
+    "tagMin": 20.6
+   },
+   "map_3d": {
+    "touchN": 10,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "sweep": {
+    "n": 312,
+    "bad": 0,
+    "min": 12.33907699584961,
+    "worst": []
+   },
+   "drag": {
+    "rx": 68,
+    "rz": 22,
+    "transform": "rotateX(68deg) rotateZ(22deg)",
+    "minDuring": 12.1,
+    "minAfter": 12.1
+   },
+   "dragMin": 12,
+   "map_3d_marker": {
+    "touchN": 11,
+    "small": [],
+    "close": [],
+    "clip": []
+   }
+  },
+  "430": {
+   "list": {
+    "header": 48,
+    "sticky": 175,
+    "bar": 57,
+    "visibleTop": 223,
+    "visibleBottom": 875,
+    "full": 2,
+    "cardH": [
+     243,
+     287,
+     243
+    ]
+   },
+   "list_default": {
+    "touchN": 19,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "map2d": {
+    "vpTop": 105,
+    "vpH": 744,
+    "vpBottom": 849,
+    "barTop": 875,
+    "markers": 52,
+    "bodyClass": "m-map",
+    "info": "1F 符合 53/53",
+    "scrollH": 932,
+    "innerH": 932
+   },
+   "map_2d_1f": {
+    "touchN": 11,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "d3": {
+    "stage": [
+     0,
+     105,
+     430,
+     788
+    ],
+    "pw": 337.1,
+    "union": {
+     "left": 12.2,
+     "top": 181.6,
+     "right": 12.2,
+     "bottom": 181.5
+    },
+    "min": 12.2,
+    "tags": {
+     "2F": {
+      "rect": [
+       20.6,
+       341.1,
+       65,
+       364.3
+      ],
+      "pad": {
+       "left": 20.6,
+       "top": 236.1,
+       "right": 365,
+       "bottom": 423.7
+      }
+     },
+     "1F": {
+      "rect": [
+       31,
+       447.8,
+       73.1,
+       471.6
+      ],
+      "pad": {
+       "left": 31,
+       "top": 342.8,
+       "right": 356.9,
+       "bottom": 316.4
+      }
+     }
+    },
+    "tagMin": 20.6
+   },
+   "map_3d": {
+    "touchN": 10,
+    "small": [],
+    "close": [],
+    "clip": []
+   },
+   "sweep": {
+    "n": 312,
+    "bad": 0,
+    "min": 12.378509521484375,
+    "worst": []
+   },
+   "drag": {
+    "rx": 68,
+    "rz": 22,
+    "transform": "rotateX(68deg) rotateZ(22deg)",
+    "minDuring": 12.1,
+    "minAfter": 12.1
+   },
+   "dragMin": 12
+  }
+ },
+ "results": [
+  {
+   "name": "data: PLAN／DATA／CATS／MAPS／IMG 原始碼兩行與 main 逐位元組相同",
+   "pass": true,
+   "detail": {
+    "lines": 2,
+    "bytes": 668294,
+    "sha256": "27edaa10e546996a",
+    "mainSha256": "27edaa10e546996a"
+   }
+  },
+  {
+   "name": "data: 解析後 PLAN/DATA/CATS/MAPS/IMG 深度相等",
+   "pass": true,
+   "detail": {
+    "shops": 111
+   }
+  },
+  {
+   "name": "data: DATA 共 111 家",
+   "pass": true,
+   "detail": 111
+  },
+  {
+   "name": "data: shop_locations_v2.csv sha256 與 main 相同",
+   "pass": true,
+   "detail": "054083c07298cab809ca12e84e82f8adeabc6848ca6af70cf7720aef525c5f6c"
+  },
+  {
+   "name": "data: CSV 111 列，店名不符 0、座標不符 0（對到 110 家）",
+   "pass": true,
+   "detail": {
+    "csvRows": 111,
+    "nameBad": 0,
+    "xyBad": 0,
+    "located": 110
+   }
+  },
+  {
+   "name": "data: 位置對不到只有 観覧車・アミューズメントパーク",
+   "pass": true,
+   "detail": [
+    "観覧車・アミューズメントパーク"
+   ]
+  },
+  {
+   "name": "src: 拖曳旋轉使用 d.rx（無 d.ry）",
+   "pass": true
+  },
+  {
+   "name": "src: .mobilebar padding 含 env(safe-area-inset-bottom)",
+   "pass": true
+  },
+  {
+   "name": "src: .plane .fltag 在平面內側左上角",
+   "pass": true
+  },
+  {
+   "name": "390×844 列表: header 高 48",
+   "pass": true,
+   "detail": 48
+  },
+  {
+   "name": "390×844 列表: sticky 高 ≈174（±6）",
+   "pass": true,
+   "detail": 175
+  },
+  {
+   "name": "390×844 列表: 預設第一屏完整卡 ≥2",
+   "pass": true,
+   "detail": {
+    "full": 2,
+    "cardH": [
+     243,
+     287,
+     243
+    ],
+    "area": [
+     223,
+     787
+    ]
+   }
+  },
+  {
+   "name": "390×844 列表: 預設 111 家",
+   "pass": true
+  },
+  {
+   "name": "390×844 list_default: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 19,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 list_default: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 list_default: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 對象: 女裝 → 47",
+   "pass": true,
+   "detail": 47
+  },
+  {
+   "name": "390×844 list_women: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 19,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 list_women: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 list_women: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 樓層: 2F 只剩 2F 店",
+   "pass": true,
+   "detail": 58
+  },
+  {
+   "name": "390×844 搜尋: coach → 2",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "390×844 list_search: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 19,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 list_search: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 list_search: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 搜尋: #q 與 #q2 同步",
+   "pass": true
+  },
+  {
+   "name": "390×844 清除: 回到 111",
+   "pass": true
+  },
+  {
+   "name": "390×844 分類面板: 打開、11 個分類 chip",
+   "pass": true
+  },
+  {
+   "name": "390×844 list_cat_sheet: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 12,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 list_cat_sheet: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 list_cat_sheet: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 分類: 美食&食品 → 18；入口顯示「分類 1」並有 .has；已選 chip 1 個",
+   "pass": true,
+   "detail": 18
+  },
+  {
+   "name": "390×844 list_cat_selected: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 20,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 list_cat_selected: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 list_cat_selected: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 分類: 點已選 chip 取消",
+   "pass": true
+  },
+  {
+   "name": "390×844 排序: 切換後第一張卡不同",
+   "pass": true,
+   "detail": [
+    "23区",
+    "Samsonite"
+   ]
+  },
+  {
+   "name": "390×844 ⓘ: info sheet 打開",
+   "pass": true
+  },
+  {
+   "name": "390×844 info_sheet: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 1,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 info_sheet: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 info_sheet: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 樓層篩選 2F 會把地圖切到 2F（同 v2）",
+   "pass": true
+  },
+  {
+   "name": "390×844 平面圖: body.m-map、頁面不捲動、vp 在底欄上方",
+   "pass": true,
+   "detail": {
+    "vpTop": 105,
+    "vpH": 656,
+    "vpBottom": 761,
+    "barTop": 787,
+    "markers": 52,
+    "bodyClass": "m-map",
+    "info": "1F 符合 53/53",
+    "scrollH": 844,
+    "innerH": 844
+   }
+  },
+  {
+   "name": "390×844 平面圖: 1F 標記數 > 0，mapinfo「1F 符合 n/N」",
+   "pass": true,
+   "detail": {
+    "markers": 52,
+    "info": "1F 符合 53/53"
+   }
+  },
+  {
+   "name": "390×844 map_2d_1f: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 11,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_2d_1f: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_2d_1f: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 地圖樓層: 2F 標記數 1F+2F=110",
+   "pass": true,
+   "detail": {
+    "f1": 52,
+    "f2": 58
+   }
+  },
+  {
+   "name": "390×844 map_2d_2f: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 11,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_2d_2f: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_2d_2f: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 點標記: selcard 顯示、在 maphead 下、不蓋底欄、選取標記在 vp 內",
+   "pass": true,
+   "detail": {
+    "title": "Samsonite（新秀麗）",
+    "cardTop": 105,
+    "cardBottom": 210.5,
+    "headBottom": 105,
+    "barTop": 787,
+    "mkIn": true
+   }
+  },
+  {
+   "name": "390×844 map_marker: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 12,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_marker: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_marker: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 selClose: selcard 關閉",
+   "pass": true
+  },
+  {
+   "name": "390×844 map_filter_sheet: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 20,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_filter_sheet: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_filter_sheet: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 地圖篩選: 童裝與列表共用 st、標記出現紅圈",
+   "pass": true,
+   "detail": {
+    "kids": 13,
+    "hits1F": 6,
+    "info": "1F 符合 6/53"
+   }
+  },
+  {
+   "name": "390×844 地圖篩選: 清除回到 111",
+   "pass": true
+  },
+  {
+   "name": "390×844 定位: 切到地圖、選取標記在 vp 可視區、selcard 不蓋底欄",
+   "pass": true,
+   "detail": {
+    "body": "m-map",
+    "title": "Samsonite（新秀麗）",
+    "mk": [
+     187.5,
+     478.5,
+     202.5,
+     493.5
+    ],
+    "vp": [
+     0,
+     210.5,
+     390,
+     761
+    ],
+    "cardBottom": 210.5,
+    "barTop": 787,
+    "mkIn": true
+   }
+  },
+  {
+   "name": "390×844 map_locate: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 12,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_locate: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_locate: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 立體: 預設 rx 50／rz −18／gap 140",
+   "pass": true,
+   "detail": {
+    "rz": -18,
+    "rx": 50,
+    "gap": 140,
+    "floorSegHidden": true,
+    "info": "符合 1F 53、2F 58"
+   }
+  },
+  {
+   "name": "390×844 立體: 1F/2F 切換隱藏、mapinfo「符合 1F a、2F b」",
+   "pass": true,
+   "detail": "符合 1F 53、2F 58"
+  },
+  {
+   "name": "390×844 立體: 兩層平面＋兩個 .fltag 聯集四周 ≥12",
+   "pass": true,
+   "detail": {
+    "stage": [
+     0,
+     105,
+     390,
+     700
+    ],
+    "pw": 303.9,
+    "union": {
+     "left": 12.2,
+     "top": 148,
+     "right": 12.1,
+     "bottom": 148
+    }
+   }
+  },
+  {
+   "name": "390×844 立體: 兩個 .fltag 各自四邊 ≥12",
+   "pass": true,
+   "detail": {
+    "2F": {
+     "rect": [
+      20.6,
+      302.3,
+      65.3,
+      325.7
+     ],
+     "pad": {
+      "left": 20.6,
+      "top": 197.3,
+      "right": 324.7,
+      "bottom": 374.3
+     }
+    },
+    "1F": {
+     "rect": [
+      30,
+      409,
+      72.3,
+      433
+     ],
+     "pad": {
+      "left": 30,
+      "top": 304,
+      "right": 317.7,
+      "bottom": 267
+     }
+    }
+   }
+  },
+  {
+   "name": "390×844 立體: 已放到最大（聯集寬或高用滿舞台 −24，誤差 ≤1）",
+   "pass": true,
+   "detail": {
+    "left": 12.2,
+    "top": 148,
+    "right": 12.1,
+    "bottom": 148
+   }
+  },
+  {
+   "name": "390×844 map_3d: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 10,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_3d: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_3d: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 立體: 滑桿 312 組最小邊距 ≥12",
+   "pass": true,
+   "detail": {
+    "n": 312,
+    "bad": 0,
+    "min": 12.33907699584961,
+    "worst": []
+   }
+  },
+  {
+   "name": "390×844 立體: 重設回預設角度並放回最大（pw 與初始相同 ±0.5）",
+   "pass": true,
+   "detail": {
+    "pw0": 303.9,
+    "pw": 303.9,
+    "min": 12.1
+   }
+  },
+  {
+   "name": "390×844 立體: 拖曳旋轉用 d.rx（rx 50→68、rz −18→22）",
+   "pass": true,
+   "detail": "rotateX(68deg) rotateZ(22deg)"
+  },
+  {
+   "name": "390×844 立體: 7 次拖曳（每次 10 步）拖曳中與放開後最小邊距 ≥12",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "390×844 立體: 點標記出現 selcard，重新適配後仍 ≥12",
+   "pass": true,
+   "detail": {
+    "min": 12.1,
+    "stage": [
+     0,
+     210.5,
+     390,
+     700
+    ]
+   }
+  },
+  {
+   "name": "390×844 map_3d_marker: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 11,
+    "under44": []
+   }
+  },
+  {
+   "name": "390×844 map_3d_marker: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "390×844 map_3d_marker: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "390×844 JS 錯誤 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "360×640 列表: header 高 48",
+   "pass": true,
+   "detail": 48
+  },
+  {
+   "name": "360×640 列表: sticky 高 ≈174（±6）",
+   "pass": true,
+   "detail": 175
+  },
+  {
+   "name": "360×640 列表: 預設第一屏完整卡 ≥1",
+   "pass": true,
+   "detail": {
+    "full": 1,
+    "cardH": [
+     239,
+     306,
+     261
+    ],
+    "area": [
+     223,
+     583
+    ]
+   }
+  },
+  {
+   "name": "360×640 列表: 預設 111 家",
+   "pass": true
+  },
+  {
+   "name": "360×640 list_default: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 16,
+    "under44": []
+   }
+  },
+  {
+   "name": "360×640 list_default: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "360×640 list_default: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "360×640 平面圖: body.m-map、頁面不捲動、vp 在底欄上方",
+   "pass": true,
+   "detail": {
+    "vpTop": 105,
+    "vpH": 452,
+    "vpBottom": 557,
+    "barTop": 583,
+    "markers": 52,
+    "bodyClass": "m-map",
+    "info": "1F 符合 53/53",
+    "scrollH": 640,
+    "innerH": 640
+   }
+  },
+  {
+   "name": "360×640 平面圖: 1F 標記數 > 0，mapinfo「1F 符合 n/N」",
+   "pass": true,
+   "detail": {
+    "markers": 52,
+    "info": "1F 符合 53/53"
+   }
+  },
+  {
+   "name": "360×640 map_2d_1f: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 11,
+    "under44": []
+   }
+  },
+  {
+   "name": "360×640 map_2d_1f: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "360×640 map_2d_1f: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "360×640 立體: 預設 rx 50／rz −18／gap 140",
+   "pass": true,
+   "detail": {
+    "rz": -18,
+    "rx": 50,
+    "gap": 140,
+    "floorSegHidden": true,
+    "info": "符合 1F 53、2F 58"
+   }
+  },
+  {
+   "name": "360×640 立體: 1F/2F 切換隱藏、mapinfo「符合 1F a、2F b」",
+   "pass": true,
+   "detail": "符合 1F 53、2F 58"
+  },
+  {
+   "name": "360×640 立體: 兩層平面＋兩個 .fltag 聯集四周 ≥12",
+   "pass": true,
+   "detail": {
+    "stage": [
+     0,
+     105,
+     360,
+     496
+    ],
+    "pw": 279,
+    "union": {
+     "left": 12.2,
+     "top": 53.9,
+     "right": 12.1,
+     "bottom": 53.9
+    }
+   }
+  },
+  {
+   "name": "360×640 立體: 兩個 .fltag 各自四邊 ≥12",
+   "pass": true,
+   "detail": {
+    "2F": {
+     "rect": [
+      20.7,
+      204.2,
+      65.6,
+      227.7
+     ],
+     "pad": {
+      "left": 20.7,
+      "top": 99.2,
+      "right": 294.4,
+      "bottom": 268.3
+     }
+    },
+    "1F": {
+     "rect": [
+      29.2,
+      310.9,
+      71.8,
+      335
+     ],
+     "pad": {
+      "left": 29.2,
+      "top": 205.9,
+      "right": 288.2,
+      "bottom": 161
+     }
+    }
+   }
+  },
+  {
+   "name": "360×640 立體: 已放到最大（聯集寬或高用滿舞台 −24，誤差 ≤1）",
+   "pass": true,
+   "detail": {
+    "left": 12.2,
+    "top": 53.9,
+    "right": 12.1,
+    "bottom": 53.9
+   }
+  },
+  {
+   "name": "360×640 map_3d: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 10,
+    "under44": []
+   }
+  },
+  {
+   "name": "360×640 map_3d: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "360×640 map_3d: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "360×640 立體: 滑桿 312 組最小邊距 ≥12",
+   "pass": true,
+   "detail": {
+    "n": 312,
+    "bad": 0,
+    "min": 12.002334594726562,
+    "worst": []
+   }
+  },
+  {
+   "name": "360×640 立體: 重設回預設角度並放回最大（pw 與初始相同 ±0.5）",
+   "pass": true,
+   "detail": {
+    "pw0": 279,
+    "pw": 279,
+    "min": 12.1
+   }
+  },
+  {
+   "name": "360×640 立體: 拖曳旋轉用 d.rx（rx 50→68、rz −18→22）",
+   "pass": true,
+   "detail": "rotateX(68deg) rotateZ(22deg)"
+  },
+  {
+   "name": "360×640 立體: 7 次拖曳（每次 10 步）拖曳中與放開後最小邊距 ≥12",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "360×640 JS 錯誤 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "430×932 列表: header 高 48",
+   "pass": true,
+   "detail": 48
+  },
+  {
+   "name": "430×932 列表: sticky 高 ≈174（±6）",
+   "pass": true,
+   "detail": 175
+  },
+  {
+   "name": "430×932 列表: 預設第一屏完整卡 ≥2",
+   "pass": true,
+   "detail": {
+    "full": 2,
+    "cardH": [
+     243,
+     287,
+     243
+    ],
+    "area": [
+     223,
+     875
+    ]
+   }
+  },
+  {
+   "name": "430×932 列表: 預設 111 家",
+   "pass": true
+  },
+  {
+   "name": "430×932 list_default: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 19,
+    "under44": []
+   }
+  },
+  {
+   "name": "430×932 list_default: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "430×932 list_default: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "430×932 平面圖: body.m-map、頁面不捲動、vp 在底欄上方",
+   "pass": true,
+   "detail": {
+    "vpTop": 105,
+    "vpH": 744,
+    "vpBottom": 849,
+    "barTop": 875,
+    "markers": 52,
+    "bodyClass": "m-map",
+    "info": "1F 符合 53/53",
+    "scrollH": 932,
+    "innerH": 932
+   }
+  },
+  {
+   "name": "430×932 平面圖: 1F 標記數 > 0，mapinfo「1F 符合 n/N」",
+   "pass": true,
+   "detail": {
+    "markers": 52,
+    "info": "1F 符合 53/53"
+   }
+  },
+  {
+   "name": "430×932 map_2d_1f: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 11,
+    "under44": []
+   }
+  },
+  {
+   "name": "430×932 map_2d_1f: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "430×932 map_2d_1f: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "430×932 立體: 預設 rx 50／rz −18／gap 140",
+   "pass": true,
+   "detail": {
+    "rz": -18,
+    "rx": 50,
+    "gap": 140,
+    "floorSegHidden": true,
+    "info": "符合 1F 53、2F 58"
+   }
+  },
+  {
+   "name": "430×932 立體: 1F/2F 切換隱藏、mapinfo「符合 1F a、2F b」",
+   "pass": true,
+   "detail": "符合 1F 53、2F 58"
+  },
+  {
+   "name": "430×932 立體: 兩層平面＋兩個 .fltag 聯集四周 ≥12",
+   "pass": true,
+   "detail": {
+    "stage": [
+     0,
+     105,
+     430,
+     788
+    ],
+    "pw": 337.1,
+    "union": {
+     "left": 12.2,
+     "top": 181.6,
+     "right": 12.2,
+     "bottom": 181.5
+    }
+   }
+  },
+  {
+   "name": "430×932 立體: 兩個 .fltag 各自四邊 ≥12",
+   "pass": true,
+   "detail": {
+    "2F": {
+     "rect": [
+      20.6,
+      341.1,
+      65,
+      364.3
+     ],
+     "pad": {
+      "left": 20.6,
+      "top": 236.1,
+      "right": 365,
+      "bottom": 423.7
+     }
+    },
+    "1F": {
+     "rect": [
+      31,
+      447.8,
+      73.1,
+      471.6
+     ],
+     "pad": {
+      "left": 31,
+      "top": 342.8,
+      "right": 356.9,
+      "bottom": 316.4
+     }
+    }
+   }
+  },
+  {
+   "name": "430×932 立體: 已放到最大（聯集寬或高用滿舞台 −24，誤差 ≤1）",
+   "pass": true,
+   "detail": {
+    "left": 12.2,
+    "top": 181.6,
+    "right": 12.2,
+    "bottom": 181.5
+   }
+  },
+  {
+   "name": "430×932 map_3d: 主要觸控全部 ≥44×44",
+   "pass": true,
+   "detail": {
+    "controls": 10,
+    "under44": []
+   }
+  },
+  {
+   "name": "430×932 map_3d: 相鄰觸控間距 ≥8",
+   "pass": true,
+   "detail": {
+    "under8": []
+   }
+  },
+  {
+   "name": "430×932 map_3d: 文字裁切／溢出 0",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "430×932 立體: 滑桿 312 組最小邊距 ≥12",
+   "pass": true,
+   "detail": {
+    "n": 312,
+    "bad": 0,
+    "min": 12.378509521484375,
+    "worst": []
+   }
+  },
+  {
+   "name": "430×932 立體: 重設回預設角度並放回最大（pw 與初始相同 ±0.5）",
+   "pass": true,
+   "detail": {
+    "pw0": 337.1,
+    "pw": 337.1,
+    "min": 12.2
+   }
+  },
+  {
+   "name": "430×932 立體: 拖曳旋轉用 d.rx（rx 50→68、rz −18→22）",
+   "pass": true,
+   "detail": "rotateX(68deg) rotateZ(22deg)"
+  },
+  {
+   "name": "430×932 立體: 7 次拖曳（每次 10 步）拖曳中與放開後最小邊距 ≥12",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "430×932 JS 錯誤 0",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}
