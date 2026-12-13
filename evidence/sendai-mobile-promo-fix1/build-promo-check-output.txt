@@ -1,0 +1,2 @@
+PROMO 與 data/promotions-1215 相同（36910 bytes）
+exit 0

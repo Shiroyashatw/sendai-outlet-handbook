@@ -1,0 +1,197 @@
+PASS data: PLAN／DATA／CATS／MAPS／IMG 原始碼兩行與 main 逐位元組相同 — {"lines":2,"bytes":668294,"sha256":"27edaa10e546996a","mainSha256":"27edaa10e546996a"}
+PASS data: 解析後 PLAN/DATA/CATS/MAPS/IMG 深度相等 — {"shops":111}
+PASS data: DATA 共 111 家 — 111
+PASS data: shop_locations_v2.csv sha256 與 main 相同 — 054083c07298cab809ca12e84e82f8adeabc6848ca6af70cf7720aef525c5f6c
+PASS data: CSV 111 列，店名不符 0、座標不符 0（對到 110 家） — {"csvRows":111,"nameBad":0,"xyBad":0,"located":110}
+PASS data: 位置對不到只有 観覧車・アミューズメントパーク — ["観覧車・アミューズメントパーク"]
+PASS src: 拖曳旋轉使用 d.rx（無 d.ry）
+PASS src: .mobilebar padding 含 env(safe-area-inset-bottom)
+PASS src: Three.js 用相對路徑 vendor/three.min.js 載入，頁面沒有 http(s) 的 script／stylesheet
+PASS src: vendor/three.min.js 是 three@0.159.0 的 build/three.min.js（sha256 相符）、附 MIT 授權檔 — {"bytes":668024,"sha256":"7b1c5d75b28d9de15042e2b374f83566d8c7146697af8fdeb4558b0fb528a585"}
+PASS src: 沒有金鑰樣式字串（api key／token／secret）
+PASS 390×844 列表: header 高 48 — 48
+PASS 390×844 列表: sticky 高 ≈174（±6） — 175
+PASS 390×844 列表: 預設第一屏完整卡 ≥2 — {"full":2,"cardH":[153,349,153],"area":[223,787]}
+PASS 390×844 列表: 預設 111 家
+PASS 390×844 list_default: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 390×844 list_default: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 list_default: 文字裁切／溢出 0 — []
+PASS 390×844 對象: 女裝 → 47 — 47
+PASS 390×844 list_women: 主要觸控全部 ≥44×44 — {"controls":18,"under44":[]}
+PASS 390×844 list_women: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 list_women: 文字裁切／溢出 0 — []
+PASS 390×844 樓層: 2F 只剩 2F 店 — 58
+PASS 390×844 搜尋: coach → 2 — 2
+PASS 390×844 list_search: 主要觸控全部 ≥44×44 — {"controls":18,"under44":[]}
+PASS 390×844 list_search: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 list_search: 文字裁切／溢出 0 — []
+PASS 390×844 搜尋: #q 與 #q2 同步
+PASS 390×844 清除: 回到 111
+PASS 390×844 分類面板: 打開、11 個分類 chip
+PASS 390×844 list_cat_sheet: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 390×844 list_cat_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 list_cat_sheet: 文字裁切／溢出 0 — []
+PASS 390×844 分類: 美食&食品 → 18；入口顯示「分類 1」並有 .has；已選 chip 1 個 — 18
+PASS 390×844 list_cat_selected: 主要觸控全部 ≥44×44 — {"controls":19,"under44":[]}
+PASS 390×844 list_cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 list_cat_selected: 文字裁切／溢出 0 — []
+PASS 390×844 分類: 點已選 chip 取消
+PASS 390×844 排序: 切換後第一張卡不同 — ["23区","Samsonite"]
+PASS 390×844 ⓘ: info sheet 打開
+PASS 390×844 info_sheet: 主要觸控全部 ≥44×44 — {"controls":0,"under44":[]}
+PASS 390×844 info_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 info_sheet: 文字裁切／溢出 0 — []
+PASS 390×844 樓層篩選 2F 會把地圖切到 2F（同 v2）
+PASS 390×844 平面圖: body.m-map、頁面不捲動、vp 在底欄上方 — {"vpTop":105,"vpH":656,"vpBottom":761,"barTop":787,"markers":52,"bodyClass":"m-map","info":"1F 符合 53/53","scrollH":844,"innerH":844}
+PASS 390×844 平面圖: 1F 標記數 > 0，mapinfo「1F 符合 n/N」 — {"markers":52,"info":"1F 符合 53/53"}
+PASS 390×844 map_2d_1f: 主要觸控全部 ≥44×44 — {"controls":11,"under44":[]}
+PASS 390×844 map_2d_1f: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_2d_1f: 文字裁切／溢出 0 — []
+PASS 390×844 地圖樓層: 2F 標記數 1F+2F=110 — {"f1":52,"f2":58}
+PASS 390×844 map_2d_2f: 主要觸控全部 ≥44×44 — {"controls":11,"under44":[]}
+PASS 390×844 map_2d_2f: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_2d_2f: 文字裁切／溢出 0 — []
+PASS 390×844 點標記: selcard 顯示、在 maphead 下、不蓋底欄、選取標記在 vp 內 — {"title":"Samsonite（新秀麗）","cardTop":105,"cardBottom":210.5,"headBottom":105,"barTop":787,"mkIn":true}
+PASS 390×844 map_marker: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 390×844 map_marker: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_marker: 文字裁切／溢出 0 — []
+PASS 390×844 selClose: selcard 關閉
+PASS 390×844 map_filter_sheet: 主要觸控全部 ≥44×44 — {"controls":24,"under44":[]}
+PASS 390×844 map_filter_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_filter_sheet: 文字裁切／溢出 0 — []
+PASS 390×844 地圖篩選: 童裝與列表共用 st、標記出現紅圈 — {"kids":13,"hits1F":6,"info":"1F 符合 6/53"}
+PASS 390×844 地圖篩選: 清除回到 111
+PASS 390×844 定位: 切到地圖、選取標記在 vp 可視區、selcard 不蓋底欄 — {"body":"m-map","title":"Samsonite（新秀麗）","mk":[187.5,478.5,202.5,493.5],"vp":[0,210.5,390,761],"cardBottom":210.5,"barTop":787,"mkIn":true}
+PASS 390×844 map_locate: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 390×844 map_locate: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_locate: 文字裁切／溢出 0 — []
+PASS 390×844 立體: 預設 rx 50／rz −18／gap 140 — {"rx":50,"rz":-18,"gap":140}
+PASS 390×844 立體: 1F/2F 切換隱藏、mapinfo「符合 1F a、2F b」 — 符合 1F 53、2F 58
+PASS 390×844 立體: Three.js r159 由 vendor/three.min.js 載入，頁面沒有對外連線 — {"revision":"159","scripts":["vendor/three.min.js"],"externalRequests":[]}
+PASS 390×844 立體: 畫布有畫出內容（WebGL） — {"canvas":[780,1068],"drawnPixels":305738}
+PASS 390×844 立體: 兩層樓板（含建築高度）＋兩個 .fltag 聯集四周 ≥12 — {"stage":[0,105,390,639],"union":{"left":12.1,"top":95.4,"right":12.3,"bottom":95.4}}
+PASS 390×844 立體: 畫布上實際畫出的像素範圍四周 ≥12 — {"pixels":305738,"left":18,"top":106,"right":14,"bottom":95}
+PASS 390×844 立體: 兩個 .fltag 各自四邊 ≥12 — {"2F":{"rect":[12.1,234.6,50.8,262.6],"pad":{"left":12.1,"top":129.6,"right":339.2,"bottom":376.4}},"1F":{"rect":[30.9,383.2,69.5,411.2],"pad":{"left":30.9,"top":278.2,"right":320.5,"bottom":227.8}}}
+PASS 390×844 立體: 已放到最大（聯集寬或高用滿舞台 −24，誤差 ≤1） — {"left":12.1,"top":95.4,"right":12.3,"bottom":95.4}
+PASS 390×844 立體: 圖例 11 個分類、顏色＝CATS[].color，另有「不符合篩選」「選取的店」 — ["女裝","男裝","男裝／女裝","童裝","運動用品&戶外活動用品","鞋子&包包","流行商品","周邊&綜藝","手錶&配件","美食&食品","服務","灰色矮塊＝不符合篩選","黃色底座＝選取的店"]
+PASS 390×844 立體: 圖例在舞台下方、底欄上方、左右不超出畫面 — {"legend":[0,639,390,700],"stageBottom":639,"barTop":787}
+PASS 390×844 立體: 建築 110 個＝有座標的 110 家（id 一一對應、不重複），1F 52／2F 58 — {"buildings":110,"f1":52,"f2":58}
+PASS 390×844 立體: 観覧車・アミューズメントパーク 沒有建築（沒有被編位置） — {"id":111,"located":false}
+PASS 390×844 立體: 每個建築的位置＝該店 DATA 座標（x,y 誤差 ≤0.01）、樓層相同 — {"bad":[]}
+PASS 390×844 立體: 未篩選時每個建築的頂面顏色＝該店主分類色（CATS[].color） — {"bad":[],"colors":11}
+PASS 390×844 立體: 預設角度下沒有建築（頂面中心）被樓層標籤或右上按鈕蓋住 — []
+PASS 390×844 map_3d: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 390×844 map_3d: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d: 文字裁切／溢出 0 — []
+PASS 390×844 立體: 畫面像素＝分類色（樓層間距 320；頂面中心沒被前面建築擋住的每一家，RGB 各差 ≤3） — {"checked":110,"occluded":[],"bad":[]}
+PASS 390×844 立體: 滑桿 312 組（樓板含建築＋.fltag）最小邊距 ≥12 — {"n":312,"bad":0,"min":12.380565607453473,"worst":[]}
+PASS 390×844 立體: 滑桿最後一組（rz 180／rx 80／gap 320）實際像素範圍四周 ≥12 — {"pixels":58030,"left":66,"top":67.5,"right":62,"bottom":70}
+PASS 390×844 立體: 重設回預設角度並放回最大（相機距離與初始相同 ±0.5%） — {"dist0":3574.5,"dist":3574.5,"min":12.1}
+PASS 390×844 立體: 拖曳旋轉用 d.rx（rx 50→68、rz −18→22），拖曳不會誤選店家 — {"rx":68,"rz":22,"camRx":68,"camRz":22,"minDuring":14.685954488467914,"minAfter":16.45045294734981,"sel":true}
+PASS 390×844 立體: 7 次拖曳（每次 10 步）拖曳中與放開後最小邊距 ≥12 — 12
+PASS 390×844 立體: ＋ 放大 1.5 倍、－ 回到 1 倍後邊距仍 ≥12 — {"zoomIn":1.5,"zoomOut":1,"min":12.1}
+PASS 390×844 立體: 觸控點建築 → selcard 顯示該店中文店名與簡介、該建築加黃色底座與店名標籤（預設角度，試 110 家，至少 90% 點得到；點不到的是被前面建築擋住） — {"tried":110,"ok":110,"miss":[]}
+PASS 390×844 立體: 關閉 selcard 後沒有選取的建築、黃色底座消失
+PASS 390×844 立體: 點建築後 selcard 出現，重新適配後聯集與實際像素四周仍 ≥12 — {"min":12.3,"drawn":{"pixels":295083,"left":18.5,"top":57,"right":14.5,"bottom":45},"stage":[0,210.5,390,639]}
+PASS 390×844 立體: 有 selcard（舞台變矮）時也沒有建築被樓層標籤或右上按鈕蓋住 — []
+PASS 390×844 map_3d_building: 主要觸控全部 ≥44×44 — {"controls":13,"under44":[]}
+PASS 390×844 map_3d_building: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d_building: 文字裁切／溢出 0 — []
+PASS 390×844 立體篩選（女裝）: 符合 47 家保持分類色與原高、其餘 63 家變灰色矮塊；mapinfo 與列表一致；像素相符 — {"hit":47,"hit1F":25,"hit2F":22,"dim":63,"mapinfo":"符合 1F 25、2F 22","listCount":47,"stateBad":[],"pixelChecked":110,"pixelBad":[]}
+PASS 390×844 立體篩選（分類 美食&食品）: 符合 18 家保持分類色與原高、其餘 92 家變灰色矮塊；mapinfo 與列表一致；像素相符 — {"hit":18,"hit1F":7,"hit2F":11,"dim":92,"mapinfo":"符合 1F 7、2F 11","listCount":18,"stateBad":[],"pixelChecked":109,"pixelBad":[]}
+PASS 390×844 立體篩選（樓層 2F）: 符合 58 家保持分類色與原高、其餘 52 家變灰色矮塊；mapinfo 與列表一致；像素相符 — {"hit":58,"hit1F":0,"hit2F":58,"dim":52,"mapinfo":"符合 1F 0、2F 58","listCount":58,"stateBad":[],"pixelChecked":110,"pixelBad":[]}
+PASS 390×844 立體篩選（搜尋 coach）: 符合 2 家保持分類色與原高、其餘 108 家變灰色矮塊；mapinfo 與列表一致；像素相符 — {"hit":2,"hit1F":2,"hit2F":0,"dim":108,"mapinfo":"符合 1F 2、2F 0","listCount":2,"stateBad":[],"pixelChecked":110,"pixelBad":[]}
+PASS 390×844 立體篩選: 點不符合的建築看得到資料，建築仍是灰色（不假裝符合） — {"sel":true,"dim":true,"top":"#c5ccd3","title":"OAKLEY VAULT（オークリー ボルト）"}
+PASS 390×844 立體篩選: 清除後 110 個建築全部回到分類色 — {"notRestored":0}
+PASS 390×844 立體定位: 列表「在地圖定位」→ 留在立體視圖、該店建築被選取（黃色底座＋標籤）且在舞台內、selcard 顯示該店 — {"body":"m-map","view3d":true,"sel":[60],"padVisible":true,"title":"clear（クリア）","at":[104.3,369.4],"stage":[0,210.5,390,639],"label":[37.8,339.4,170.7,363.4],"min":12.3,"cardBottom":210.5,"barTop":787}
+PASS 390×844 map_3d_locate: 主要觸控全部 ≥44×44 — {"controls":13,"under44":[]}
+PASS 390×844 map_3d_locate: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d_locate: 文字裁切／溢出 0 — []
+PASS 390×844 立體: 放大 2.25 倍時選取的店在舞台中央附近 — {"zoom":2.3,"dx":0,"dy":-22.9,"h":428.5}
+PASS 390×844 観覧車: 卡片標「位置對不到」、沒有定位鈕；選它時立體視圖仍是 110 個建築、沒有選取建築／底座／標籤，selcard 寫明位置對不到 — {"cards":1,"noloc":true,"locBtn":false,"n":110,"sel":0,"hit":0,"padVisible":false,"label":false,"card":"✕摩天輪・遊樂區（観覧車・アミューズメントパーク）1F　服務官方未提供介紹。官網分類為服務。12/15 有促銷只有條件式","info":"符合 1F 1、2F 0"}
+PASS 390×844 JS 錯誤 0 — []
+PASS 360×640 列表: header 高 48 — 48
+PASS 360×640 列表: sticky 高 ≈174（±6） — 175
+PASS 360×640 列表: 預設第一屏完整卡 ≥1 — {"full":1,"cardH":[153,396,198],"area":[223,583]}
+PASS 360×640 列表: 預設 111 家
+PASS 360×640 list_default: 主要觸控全部 ≥44×44 — {"controls":18,"under44":[]}
+PASS 360×640 list_default: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 list_default: 文字裁切／溢出 0 — []
+PASS 360×640 平面圖: body.m-map、頁面不捲動、vp 在底欄上方 — {"vpTop":105,"vpH":452,"vpBottom":557,"barTop":583,"markers":52,"bodyClass":"m-map","info":"1F 符合 53/53","scrollH":640,"innerH":640}
+PASS 360×640 平面圖: 1F 標記數 > 0，mapinfo「1F 符合 n/N」 — {"markers":52,"info":"1F 符合 53/53"}
+PASS 360×640 map_2d_1f: 主要觸控全部 ≥44×44 — {"controls":11,"under44":[]}
+PASS 360×640 map_2d_1f: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_2d_1f: 文字裁切／溢出 0 — []
+PASS 360×640 立體: 預設 rx 50／rz −18／gap 140 — {"rx":50,"rz":-18,"gap":140}
+PASS 360×640 立體: 1F/2F 切換隱藏、mapinfo「符合 1F a、2F b」 — 符合 1F 53、2F 58
+PASS 360×640 立體: Three.js r159 由 vendor/three.min.js 載入，頁面沒有對外連線 — {"revision":"159","scripts":["vendor/three.min.js"],"externalRequests":[]}
+PASS 360×640 立體: 畫布有畫出內容（WebGL） — {"canvas":[720,624],"drawnPixels":214742}
+PASS 360×640 立體: 兩層樓板（含建築高度）＋兩個 .fltag 聯集四周 ≥12 — {"stage":[0,105,360,417],"union":{"left":20,"top":12.2,"right":20.9,"bottom":12.3}}
+PASS 360×640 立體: 畫布上實際畫出的像素範圍四周 ≥12 — {"pixels":214742,"left":28,"top":21.5,"right":23,"bottom":12}
+PASS 360×640 立體: 兩個 .fltag 各自四邊 ≥12 — {"2F":{"rect":[20,137.7,58.7,165.7],"pad":{"left":20,"top":32.7,"right":301.3,"bottom":251.3}},"1F":{"rect":[42.2,262.3,80.9,290.3],"pad":{"left":42.2,"top":157.3,"right":279.1,"bottom":126.7}}}
+PASS 360×640 立體: 已放到最大（聯集寬或高用滿舞台 −24，誤差 ≤1） — {"left":20,"top":12.2,"right":20.9,"bottom":12.3}
+PASS 360×640 立體: 圖例 11 個分類、顏色＝CATS[].color，另有「不符合篩選」「選取的店」 — ["女裝","男裝","男裝／女裝","童裝","運動用品&戶外活動用品","鞋子&包包","流行商品","周邊&綜藝","手錶&配件","美食&食品","服務","灰色矮塊＝不符合篩選","黃色底座＝選取的店"]
+PASS 360×640 立體: 圖例在舞台下方、底欄上方、左右不超出畫面 — {"legend":[0,417,360,496],"stageBottom":417,"barTop":583}
+PASS 360×640 立體: 建築 110 個＝有座標的 110 家（id 一一對應、不重複），1F 52／2F 58 — {"buildings":110,"f1":52,"f2":58}
+PASS 360×640 立體: 観覧車・アミューズメントパーク 沒有建築（沒有被編位置） — {"id":111,"located":false}
+PASS 360×640 立體: 每個建築的位置＝該店 DATA 座標（x,y 誤差 ≤0.01）、樓層相同 — {"bad":[]}
+PASS 360×640 立體: 未篩選時每個建築的頂面顏色＝該店主分類色（CATS[].color） — {"bad":[],"colors":11}
+PASS 360×640 立體: 預設角度下沒有建築（頂面中心）被樓層標籤或右上按鈕蓋住 — []
+PASS 360×640 map_3d: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 360×640 map_3d: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_3d: 文字裁切／溢出 0 — []
+PASS 360×640 立體: 畫面像素＝分類色（樓層間距 320；頂面中心沒被前面建築擋住的每一家，RGB 各差 ≤3） — {"checked":110,"occluded":[],"bad":[]}
+PASS 360×640 立體: 滑桿 312 組（樓板含建築＋.fltag）最小邊距 ≥12 — {"n":312,"bad":0,"min":12.02911376953125,"worst":[]}
+PASS 360×640 立體: 滑桿最後一組（rz 180／rx 80／gap 320）實際像素範圍四周 ≥12 — {"pixels":17696,"left":97,"top":48.5,"right":119,"bottom":45}
+PASS 360×640 立體: 重設回預設角度並放回最大（相機距離與初始相同 ±0.5%） — {"dist0":2497.6,"dist":2497.6,"min":12.2}
+PASS 360×640 立體: 拖曳旋轉用 d.rx（rx 50→68、rz −18→22），拖曳不會誤選店家 — {"rx":68,"rz":22,"camRx":68,"camRz":22,"minDuring":15.089567228602498,"minAfter":16.34969375686023,"sel":true}
+PASS 360×640 立體: 7 次拖曳（每次 10 步）拖曳中與放開後最小邊距 ≥12 — 12
+PASS 360×640 立體: ＋ 放大 1.5 倍、－ 回到 1 倍後邊距仍 ≥12 — {"zoomIn":1.5,"zoomOut":1,"min":12.2}
+PASS 360×640 立體: 觸控點建築 → selcard 顯示該店中文店名與簡介、該建築加黃色底座與店名標籤（預設角度，試 6 家，至少 90% 點得到；點不到的是被前面建築擋住） — {"tried":6,"ok":6,"miss":[]}
+PASS 360×640 立體: 關閉 selcard 後沒有選取的建築、黃色底座消失
+PASS 360×640 JS 錯誤 0 — []
+PASS 430×932 列表: header 高 48 — 48
+PASS 430×932 列表: sticky 高 ≈174（±6） — 175
+PASS 430×932 列表: 預設第一屏完整卡 ≥2 — {"full":2,"cardH":[153,328,153],"area":[223,875]}
+PASS 430×932 列表: 預設 111 家
+PASS 430×932 list_default: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 430×932 list_default: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 list_default: 文字裁切／溢出 0 — []
+PASS 430×932 平面圖: body.m-map、頁面不捲動、vp 在底欄上方 — {"vpTop":105,"vpH":744,"vpBottom":849,"barTop":875,"markers":52,"bodyClass":"m-map","info":"1F 符合 53/53","scrollH":932,"innerH":932}
+PASS 430×932 平面圖: 1F 標記數 > 0，mapinfo「1F 符合 n/N」 — {"markers":52,"info":"1F 符合 53/53"}
+PASS 430×932 map_2d_1f: 主要觸控全部 ≥44×44 — {"controls":11,"under44":[]}
+PASS 430×932 map_2d_1f: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_2d_1f: 文字裁切／溢出 0 — []
+PASS 430×932 立體: 預設 rx 50／rz −18／gap 140 — {"rx":50,"rz":-18,"gap":140}
+PASS 430×932 立體: 1F/2F 切換隱藏、mapinfo「符合 1F a、2F b」 — 符合 1F 53、2F 58
+PASS 430×932 立體: Three.js r159 由 vendor/three.min.js 載入，頁面沒有對外連線 — {"revision":"159","scripts":["vendor/three.min.js"],"externalRequests":[]}
+PASS 430×932 立體: 畫布有畫出內容（WebGL） — {"canvas":[860,1244],"drawnPixels":382478}
+PASS 430×932 立體: 兩層樓板（含建築高度）＋兩個 .fltag 聯集四周 ≥12 — {"stage":[0,105,430,727],"union":{"left":12.2,"top":119,"right":12.3,"bottom":119}}
+PASS 430×932 立體: 畫布上實際畫出的像素範圍四周 ≥12 — {"pixels":382478,"left":16.5,"top":131,"right":14,"bottom":118.5}
+PASS 430×932 立體: 兩個 .fltag 各自四邊 ≥12 — {"2F":{"rect":[12.2,266,50.8,294],"pad":{"left":12.2,"top":161,"right":379.2,"bottom":433}},"1F":{"rect":[32.4,432.3,71.1,460.3],"pad":{"left":32.4,"top":327.3,"right":358.9,"bottom":266.7}}}
+PASS 430×932 立體: 已放到最大（聯集寬或高用滿舞台 −24，誤差 ≤1） — {"left":12.2,"top":119,"right":12.3,"bottom":119}
+PASS 430×932 立體: 圖例 11 個分類、顏色＝CATS[].color，另有「不符合篩選」「選取的店」 — ["女裝","男裝","男裝／女裝","童裝","運動用品&戶外活動用品","鞋子&包包","流行商品","周邊&綜藝","手錶&配件","美食&食品","服務","灰色矮塊＝不符合篩選","黃色底座＝選取的店"]
+PASS 430×932 立體: 圖例在舞台下方、底欄上方、左右不超出畫面 — {"legend":[0,727,430,788],"stageBottom":727,"barTop":875}
+PASS 430×932 立體: 建築 110 個＝有座標的 110 家（id 一一對應、不重複），1F 52／2F 58 — {"buildings":110,"f1":52,"f2":58}
+PASS 430×932 立體: 観覧車・アミューズメントパーク 沒有建築（沒有被編位置） — {"id":111,"located":false}
+PASS 430×932 立體: 每個建築的位置＝該店 DATA 座標（x,y 誤差 ≤0.01）、樓層相同 — {"bad":[]}
+PASS 430×932 立體: 未篩選時每個建築的頂面顏色＝該店主分類色（CATS[].color） — {"bad":[],"colors":11}
+PASS 430×932 立體: 預設角度下沒有建築（頂面中心）被樓層標籤或右上按鈕蓋住 — []
+PASS 430×932 map_3d: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 430×932 map_3d: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_3d: 文字裁切／溢出 0 — []
+PASS 430×932 立體: 畫面像素＝分類色（樓層間距 320；頂面中心沒被前面建築擋住的每一家，RGB 各差 ≤3） — {"checked":110,"occluded":[],"bad":[]}
+PASS 430×932 立體: 滑桿 312 組（樓板含建築＋.fltag）最小邊距 ≥12 — {"n":312,"bad":0,"min":12.646005431710421,"worst":[]}
+PASS 430×932 立體: 滑桿最後一組（rz 180／rx 80／gap 320）實際像素範圍四周 ≥12 — {"pixels":66400,"left":68,"top":89,"right":76.5,"bottom":100}
+PASS 430×932 立體: 重設回預設角度並放回最大（相機距離與初始相同 ±0.5%） — {"dist0":3720.3,"dist":3720.3,"min":12.2}
+PASS 430×932 立體: 拖曳旋轉用 d.rx（rx 50→68、rz −18→22），拖曳不會誤選店家 — {"rx":68,"rz":22,"camRx":68,"camRz":22,"minDuring":13.573426545709408,"minAfter":15.621933182899674,"sel":true}
+PASS 430×932 立體: 7 次拖曳（每次 10 步）拖曳中與放開後最小邊距 ≥12 — 12.2
+PASS 430×932 立體: ＋ 放大 1.5 倍、－ 回到 1 倍後邊距仍 ≥12 — {"zoomIn":1.5,"zoomOut":1,"min":12.2}
+PASS 430×932 立體: 觸控點建築 → selcard 顯示該店中文店名與簡介、該建築加黃色底座與店名標籤（預設角度，試 6 家，至少 90% 點得到；點不到的是被前面建築擋住） — {"tried":6,"ok":6,"miss":[]}
+PASS 430×932 立體: 關閉 selcard 後沒有選取的建築、黃色底座消失
+PASS 430×932 JS 錯誤 0 — []
+PASS 退路: 擋掉 vendor/three.min.js 時列表 111 家、平面圖標記照常、立體視圖顯示說明文字、JS 錯誤 0 — {"list":111,"message":true,"markers2d":52,"errs":[]}
+PASS http 子路徑: 從 /sub/path/ 開啟時 Three.js 由同目錄 vendor/ 載入、110 個建築、沒有其他網域的請求、JS 錯誤 0 — {"buildings":110,"requests":["/sub/path/","/sub/path/vendor/three.min.js"],"outside":[],"errs":[]}
+
+結果：194 通過／0 失敗（共 194 項）
+exit 0
