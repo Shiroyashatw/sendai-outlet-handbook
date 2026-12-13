@@ -1,0 +1,476 @@
+PASS data: index.html 的 PLAN／DATA／CATS／MAPS／IMG 兩行（店家資料、座標、分類色、樓層圖）與 main 73af1ae 逐位元組相同 — {"bytes":668294,"sha256":"27edaa10e546996a","main":"27edaa10e546996a"}
+PASS promo: index.html 的 PROMO 那一行（12/15 促銷內容與分類判斷）與 main 逐位元組相同 — {"bytes":36910,"sha256":"368086d2dd2e5bd7","main":"368086d2dd2e5bd7"}
+PASS promo: 用 tools/build-promo-1215.js 從 data/promotions-1215/ 重新產生，結果與頁面上的 PROMO 行逐位元組相同 — 
+PASS data: shop_locations_v2.csv、data/promotions-1215/ 四份、tools/、vendor/ 共 8 個檔與 main 的 sha256 相同 — {"csv":"054083c07298cab8","diff":[]}
+PASS data: 相對 main 只動了 index.html 和 evidence/sendai-map-list/ — {"changed":37,"outside":[]}
+PASS data: DATA 111 家、有座標 110 家
+PASS data: shop_locations_v2.csv 111 列與頁面 DATA 店名不符 0、座標不符 0（對到 110 家） — {"rows":111,"nameBad":0,"xyBad":0,"located":110}
+PASS src: 拖曳旋轉仍用 d.rx（無 d.ry）
+PASS src: Three.js 用相對路徑 vendor/three.min.js 載入，頁面沒有 http(s) 的 script／stylesheet
+PASS src: vendor/three.min.js 是 three@0.159.0（sha256 相符）
+PASS src: 列表底部 padding 含 env(safe-area-inset-bottom)、標題列含 env(safe-area-inset-top)
+PASS src: 沒有金鑰樣式字串（api key／token／secret）
+PASS promo: 111 張卡片的促銷區塊（內容、條件、期間、判斷、來源連結、標示）HTML 與 main 的頁面逐字相同 — {"cards":111,"withPromo":46,"diff":[]}
+PASS promo: 每家店的促銷分類（own／cond／unk／ended／unclear／workshop／無）與 main 相同 — {"withStatus":46}
+PASS promo: 四個促銷篩選（12/15 有促銷／店家促銷／只有條件式／期間不明）篩出來的店與 main 相同 — ["valid:31","own:14","cond:17","unk:11"]
+PASS promo: 全館條件式優惠 2 項、12/15 促銷摘要、不計入名單、資料來源說明與 main 逐字相同（沒有翻譯、沒有增加其他全館活動） — {"fac":2,"summary":"12/15（週二）促銷當天有效 31 家（店家促銷 14・只有條件式 17）期間不明 11 家全館條件式優惠 2 項"}
+PASS 390×844 合併: 地圖和店家列表在同一畫面（沒有「店家列表／樓層圖」切換列），地圖在上、列表在下 — {"mapH":275,"listH":353,"markers":52,"cards":111}
+PASS 390×844 合併: 整頁不捲動（scrollHeight ≤ 視窗高、scrollWidth ≤ 視窗寬），列表底邊＝視窗底 — {"listBottom":844}
+PASS 390×844 列表: 預設 111 家
+PASS 390×844 列表: 內容比可視區長、overflow-y 是 scroll（自己捲） — {"scrollH":35978,"clientH":353}
+PASS 390×844 卷軸: 沒捲動時就看得到（軌道 16px、捲動塊 ≥6px 寬 ≥36px 高、在列表右緣內、顏色和軌道不同） — {"rail":[374,491,16,353],"thumb":[379,491,7,36],"thumbBg":"rgb(123, 135, 148)","railBg":"rgb(230, 234, 239)"}
+PASS 390×844 default: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 390×844 default: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 default: 文字裁切／橫向溢出 0 — []
+PASS 390×844 default: 文字或區塊重疊 0 — []
+PASS 390×844 捲動: 手指在列表上往上滑 → 列表 scrollTop 變大、卡片往上移 — {"scrollTop":446,"firstCardTop":[635.8,189.8]}
+PASS 390×844 固定: 列表捲動後，標題／地圖／圖例／篩選列每個元素位置完全沒變、window.scrollY 仍為 0 — {"moved":[],"elements":26}
+PASS 390×844 卷軸: 捲動後捲動塊跟著往下移 — {"thumbTop":[491,495]}
+PASS 390×844 捲動: 可以捲到最底（scrollTop＝scrollHeight−clientHeight），捲動塊到軌道底，地圖仍然沒動 — {"scrollTop":35625,"max":35625}
+PASS 390×844 卷軸: 手指拖捲動塊 60px → 列表照比例捲動（誤差 ≤3%） — {"scrollTop":6743,"expect":6742.9}
+PASS 390×844 list_scrolled: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 390×844 list_scrolled: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 list_scrolled: 文字裁切／橫向溢出 0 — []
+PASS 390×844 list_scrolled: 文字或區塊重疊 0 — []
+PASS 390×844 固定: 手指在地圖上滑只移動地圖內容，頁面與列表都不捲 — {"listScrollTop":500}
+PASS 390×844 分類面板: 打開、11 個分類 chip
+PASS 390×844 cat_sheet: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 390×844 cat_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 cat_sheet: 文字裁切／橫向溢出 0 — []
+PASS 390×844 cat_sheet: 文字或區塊重疊 0 — []
+PASS 390×844 分類: 美食&食品 → 18 家 — 18
+PASS 390×844 分類: 選 1 個後，面板裡 11 個 chip 與「完成」位置大小完全沒變（選取不換字重、不換行） — {"chips":12}
+PASS 390×844 分類: 選 1 個後，標題／地圖／圖例／篩選列每個元素位置大小完全沒變 — {"moved":[]}
+PASS 390×844 cat_sheet_selected: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 390×844 cat_sheet_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 cat_sheet_selected: 文字裁切／橫向溢出 0 — []
+PASS 390×844 cat_sheet_selected: 文字或區塊重疊 0 — []
+PASS 390×844 分類: 選 3 個（女裝、運動用品、鞋子&包包）→ 42 家，入口顯示「分類 3」且文字沒被裁 — {"count":42,"entry":{"text":"分類 3","has":true,"sw":62,"cw":62}}
+PASS 390×844 分類: 選 3 個後面板 chip 位置大小沒變；關面板後固定區塊每個元素位置大小完全沒變（版面跳動 0 個元素） — {"moved":[],"elements":26}
+PASS 390×844 分類: 篩選後列表回到最上面（不會停在舊的捲動位置）、頁面沒被捲動 — {"scrollTop":0}
+PASS 390×844 cat_selected: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 390×844 cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 cat_selected: 文字裁切／橫向溢出 0 — []
+PASS 390×844 cat_selected: 文字或區塊重疊 0 — []
+PASS 390×844 分類: 11 個全選 → 入口「分類 11」沒被裁、固定區塊沒變、回到 111 家 — {"text":"分類 11","sw":62,"cw":62}
+PASS 390×844 cat_all: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 390×844 cat_all: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 cat_all: 文字裁切／橫向溢出 0 — []
+PASS 390×844 cat_all: 文字或區塊重疊 0 — []
+PASS 390×844 清除: 回到 111、入口回到「分類」
+PASS 390×844 filter_women: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 390×844 filter_women: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 filter_women: 文字裁切／橫向溢出 0 — []
+PASS 390×844 filter_women: 文字或區塊重疊 0 — []
+PASS 390×844 對象: 男裝 33／女裝 47／童裝 13 家數正確（女裝 47），點選前後固定區塊沒變 — []
+PASS 390×844 樓層: 2F 只剩 2F 店、平面圖切到 2F、固定區塊沒變 — {"f2":58,"moved":[]}
+PASS 390×844 promo_sheet: 主要觸控全部 ≥44×44 — {"controls":5,"under44":[]}
+PASS 390×844 promo_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 promo_sheet: 文字裁切／橫向溢出 0 — []
+PASS 390×844 promo_sheet: 文字或區塊重疊 0 — []
+PASS 390×844 filter_promo_own: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 390×844 filter_promo_own: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 filter_promo_own: 文字裁切／橫向溢出 0 — []
+PASS 390×844 filter_promo_own: 文字或區塊重疊 0 — []
+PASS 390×844 促銷篩選: 12/15 有促銷 31／店家促銷 14／只有條件式 17／期間不明 11，按鈕文字沒被裁、固定區塊沒變 — []
+PASS 390×844 搜尋: coach → 2，固定區塊沒變 — 2
+PASS 390×844 search: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 390×844 search: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 search: 文字裁切／橫向溢出 0 — []
+PASS 390×844 search: 文字或區塊重疊 0 — []
+PASS 390×844 搜尋: 用促銷內容「TWINS DAY」可找到 ZWILLING
+PASS 390×844 搜尋: 沒有結果時顯示「沒有符合的店家」、固定區塊沒變
+PASS 390×844 empty: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 390×844 empty: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 empty: 文字裁切／橫向溢出 0 — []
+PASS 390×844 empty: 文字或區塊重疊 0 — []
+PASS 390×844 清除: 回到 111、搜尋框清空
+PASS 390×844 排序: 切換後第一張卡不同 — ["23区","Samsonite"]
+PASS 390×844 ⓘ: 說明面板打開，有圖例、操作說明、促銷資料來源（2026-12-15 與四份檔名）
+PASS 390×844 info_sheet: 主要觸控全部 ≥44×44 — {"controls":0,"under44":[]}
+PASS 390×844 info_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 info_sheet: 文字裁切／橫向溢出 0 — []
+PASS 390×844 info_sheet: 文字或區塊重疊 0 — []
+PASS 390×844 平面圖: 1F 標記 52 個，計數「1F 符合 53/53」 — {"markers":52,"info":"1F 符合 53/53"}
+PASS 390×844 平面圖: 2F 標記 58 個（1F＋2F＝110）
+PASS 390×844 點店家（平面圖）: 點標記 → 列表捲到那家店的卡片（店名、簡介與資料相同、黃框），標記變選取並出現店名標籤 — {"sel":true,"top":12.3,"inView":true,"name":true,"desc":true,"mk":1,"lbl":true}
+PASS 390×844 map_2d_marker: 主要觸控全部 ≥44×44 — {"controls":19,"under44":[]}
+PASS 390×844 map_2d_marker: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_2d_marker: 文字裁切／橫向溢出 0 — []
+PASS 390×844 map_2d_marker: 文字或區塊重疊 0 — []
+PASS 390×844 點店家: 選取的店不符合篩選時，列表最上面另外顯示那張卡並註明 — {"shown":true,"id":30,"inCards":false,"text":"選取的店（不符合目前篩選）"}
+PASS 390×844 selected_filtered_out: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 390×844 selected_filtered_out: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 selected_filtered_out: 文字裁切／橫向溢出 0 — []
+PASS 390×844 selected_filtered_out: 文字或區塊重疊 0 — []
+PASS 390×844 點店家: ✕ 取消選取
+PASS 390×844 定位: 卡片「在地圖定位」→ 平面圖切到 2F、PUMA 的選取標記在地圖可視區內、卡片有促銷標示 — {"floor":"2F","name":"PUMA OUTLET","mkIn":true,"cardSel":true}
+PASS 390×844 locate: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 390×844 locate: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 locate: 文字裁切／橫向溢出 0 — []
+PASS 390×844 locate: 文字或區塊重疊 0 — []
+PASS 390×844 平面圖: 雙指張開 60→180px → 地圖放大約 3 倍，頁面本身沒有被放大、沒有誤選店家 — {"scale":[0.32799999999999996,0.9840000000000001]}
+PASS 390×844 平面圖: 雙指併攏 180→90px → 縮小一半；＋／－／全圖按鈕仍可用 — {"scale":0.49200000000000005}
+PASS 390×844 立體: 切到立體視圖後固定區塊位置大小不變（只有計數文字與圖例內容換成立體用的） — {"moved":["#mapinfo","#legend3d"]}
+PASS 390×844 立體: 預設 rx 50／rz −18／gap 140 — {"rx":50,"rz":-18,"gap":140}
+PASS 390×844 立體: 1F/2F 切換隱藏、計數「符合 1F a、2F b」、滑桿預設收起 — 符合 1F 53、2F 58
+PASS 390×844 立體: Three.js r159 由 vendor/three.min.js 載入，頁面沒有對外連線 — {"revision":"159","externalRequests":[]}
+PASS 390×844 立體: 畫布有畫出內容（WebGL） — {"canvas":[780,548],"drawnPixels":160823}
+PASS 390×844 立體: 兩層樓板（含建築高度）＋兩個 .fltag 聯集四周 ≥12 — {"stage":[0,81,390,355],"union":{"left":55.5,"top":12.7,"right":56.3,"bottom":12.7}}
+PASS 390×844 立體: 畫布上實際畫出的像素範圍四周 ≥12 — {"pixels":160823,"left":65,"top":20.5,"right":58,"bottom":12.5}
+PASS 390×844 立體: 兩個 .fltag 各自四邊 ≥12 — {"2F":{"rect":[55.5,107.7,94.1,135.7],"pad":{"left":55.5,"top":26.7,"right":295.9,"bottom":219.3}},"1F":{"rect":[74.2,215.5,112.8,243.5],"pad":{"left":74.2,"top":134.5,"right":277.2,"bottom":111.5}}}
+PASS 390×844 立體: 已放到最大（聯集寬或高用滿舞台 −25＝兩邊各留 12.5，誤差 ≤1） — {"left":55.5,"top":12.7,"right":56.3,"bottom":12.7}
+PASS 390×844 圖例: 11 個分類、顏色＝CATS[].color，另有「不符合篩選」「選取的店」 — ["女裝","男裝","男裝／女裝","童裝","運動用品&戶外活動用品","鞋子&包包","流行商品","周邊&綜藝","手錶&配件","美食&食品","服務","灰色矮塊＝不符合篩選","黃色底座＝選取的店"]
+PASS 390×844 圖例: 在地圖正下方、篩選列上方、左右不超出畫面；可以左右滑到最後一項 — {"legend":[0,355,390,381]}
+PASS 390×844 立體: 建築 110 個＝有座標的 110 家（id 一一對應、不重複），1F 52／2F 58 — {"buildings":110}
+PASS 390×844 立體: 每個建築的位置＝該店 DATA 座標（x,y 誤差 ≤0.01）、樓層相同
+PASS 390×844 立體: 未篩選時每個建築的頂面顏色＝該店主分類色（CATS[].color）
+PASS 390×844 立體: 預設角度下沒有建築（頂面中心）被樓層標籤或右上按鈕蓋住 — []
+PASS 390×844 map_3d: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 390×844 map_3d: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d: 文字裁切／橫向溢出 0 — []
+PASS 390×844 map_3d: 文字或區塊重疊 0 — []
+PASS 390×844 雙指縮放: 兩指張開 70→175px（2.5 倍）→ 立體視圖 zoom 1→2.5、相機距離變 1/2.5 — {"zoom":[1,2.5],"camDist":[2536.6,1018.8]}
+PASS 390×844 雙指縮放: 畫面真的變大（同層兩家店在畫面上的距離變成 >2 倍、畫出的像素變多） — {"sepPx":[113.3,270.7],"pixels":[160823,297315]}
+PASS 390×844 雙指縮放: 兩指中點底下的那家店留在原地（位移 ≤4px）、角度沒變、沒有誤選店家、頁面本身沒被放大 — {"anchorMoved":0.2}
+PASS 390×844 map_3d_pinch_zoomed: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 390×844 map_3d_pinch_zoomed: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d_pinch_zoomed: 文字裁切／橫向溢出 0 — []
+PASS 390×844 map_3d_pinch_zoomed: 文字或區塊重疊 0 — []
+PASS 390×844 雙指平移: 放大後兩指一起移動 (40,25)px → 手指底下的店跟著移動（誤差 ≤4px）、倍率不變 — {"moved":[40,25]}
+PASS 390×844 雙指縮放: 兩指併攏 200→100px → zoom 2.5→1.25 — 1.25
+PASS 390×844 雙指縮放: 繼續併攏不會小於 1 倍，回到 1 倍時自動置中放到最大（邊距 ≥12、相機距離回到初始 ±0.5%） — {"zoom":1,"min":12.7}
+PASS 390×844 雙指縮放: 上限 6 倍 — 6
+PASS 390×844 ＋／－: ＋ 放大 1.5 倍、再按 2.25 倍，－ 兩次回到 1 倍後邊距仍 ≥12 — {"zoomIn":[1.5,2.25],"zoomOut":1,"min":12.7}
+PASS 390×844 ＋／－: 雙指放大 2 倍後按 ＋ → 3 倍；「重設」回到 1 倍、預設角度、放到最大 — {"mix":3,"zoom":1}
+PASS 390×844 立體: 單指拖曳旋轉（rx 50→68、rz −18→22），拖曳中與放開後邊距 ≥12，不會誤選店家 — {"rx":68,"rz":22,"minDuring":12.6,"minAfter":14.5}
+PASS 390×844 調整: 按「調整」打開滑桿，疊在立體視圖底部，固定區塊位置大小不變 — {"open":true,"inside":true}
+PASS 390×844 map_3d_adjust: 主要觸控全部 ≥44×44 — {"controls":25,"under44":[]}
+PASS 390×844 map_3d_adjust: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d_adjust: 文字裁切／橫向溢出 0 — []
+PASS 390×844 map_3d_adjust: 文字或區塊重疊 0 — []
+PASS 390×844 調整: 滑桿 312 組（樓板含建築＋.fltag）最小邊距 ≥12 — {"n":312,"bad":0,"min":12.544294567105432}
+PASS 390×844 點店家（立體）: 觸控點建築 → 列表捲到那家店的卡片（店名、簡介、黃框）、該建築加黃色底座與店名標籤（試 6 家，至少 90% 點得到） — {"tried":6,"ok":6,"miss":[]}
+PASS 390×844 map_3d_building: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 390×844 map_3d_building: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d_building: 文字裁切／橫向溢出 0 — []
+PASS 390×844 map_3d_building: 文字或區塊重疊 0 — []
+PASS 390×844 點卡片: 列表的卡片點一下 → 立體視圖標出那家店，列表不會自己捲走 — {"id":1,"sel":[1],"scrollTop":0}
+PASS 390×844 點卡片: 再點一次取消選取，黃色底座消失
+PASS 390×844 卡片: 「詳細」展開判定依據／官方原文／電話／位置依據
+PASS 390×844 card_more: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 390×844 card_more: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 card_more: 文字裁切／橫向溢出 0 — []
+PASS 390×844 card_more: 文字或區塊重疊 0 — []
+PASS 390×844 立體＋分類: 選 3 個分類後，亮著的建築＝符合且有座標的 42 家，其餘變灰色矮塊；固定區塊位置大小和篩選前相同 — {"lit":42,"info":"符合 1F 16、2F 26","moved":[]}
+PASS 390×844 map_3d_cat_selected: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 390×844 map_3d_cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 390×844 map_3d_cat_selected: 文字裁切／橫向溢出 0 — []
+PASS 390×844 map_3d_cat_selected: 文字或區塊重疊 0 — []
+PASS 390×844 立體＋促銷: 「12/15 有促銷」亮著的是有座標的當天有效 30 家 — 30
+PASS 390×844 沒有對外連線（除 file:）、JS 錯誤 0 — {"ext":[],"errs":[]}
+PASS 360×640 合併: 地圖和店家列表在同一畫面（沒有「店家列表／樓層圖」切換列），地圖在上、列表在下 — {"mapH":173,"listH":251,"markers":52,"cards":111}
+PASS 360×640 合併: 整頁不捲動（scrollHeight ≤ 視窗高、scrollWidth ≤ 視窗寬），列表底邊＝視窗底 — {"listBottom":640}
+PASS 360×640 列表: 預設 111 家
+PASS 360×640 列表: 內容比可視區長、overflow-y 是 scroll（自己捲） — {"scrollH":37113,"clientH":251}
+PASS 360×640 卷軸: 沒捲動時就看得到（軌道 16px、捲動塊 ≥6px 寬 ≥36px 高、在列表右緣內、顏色和軌道不同） — {"rail":[344,389,16,251],"thumb":[349,389,7,36],"thumbBg":"rgb(123, 135, 148)","railBg":"rgb(230, 234, 239)"}
+PASS 360×640 default: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 default: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 default: 文字裁切／橫向溢出 0 — []
+PASS 360×640 default: 文字或區塊重疊 0 — []
+PASS 360×640 捲動: 手指在列表上往上滑 → 列表 scrollTop 變大、卡片往上移 — {"scrollTop":253,"firstCardTop":[533.8,280.8]}
+PASS 360×640 固定: 列表捲動後，標題／地圖／圖例／篩選列每個元素位置完全沒變、window.scrollY 仍為 0 — {"moved":[],"elements":26}
+PASS 360×640 卷軸: 捲動後捲動塊跟著往下移 — {"thumbTop":[389,390.5]}
+PASS 360×640 捲動: 可以捲到最底（scrollTop＝scrollHeight−clientHeight），捲動塊到軌道底，地圖仍然沒動 — {"scrollTop":36862,"max":36862}
+PASS 360×640 卷軸: 手指拖捲動塊 60px → 列表照比例捲動（誤差 ≤3%） — {"scrollTop":10287,"expect":10287.1}
+PASS 360×640 list_scrolled: 主要觸控全部 ≥44×44 — {"controls":19,"under44":[]}
+PASS 360×640 list_scrolled: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 list_scrolled: 文字裁切／橫向溢出 0 — []
+PASS 360×640 list_scrolled: 文字或區塊重疊 0 — []
+PASS 360×640 固定: 手指在地圖上滑只移動地圖內容，頁面與列表都不捲 — {"listScrollTop":500}
+PASS 360×640 分類面板: 打開、11 個分類 chip
+PASS 360×640 cat_sheet: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 360×640 cat_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 cat_sheet: 文字裁切／橫向溢出 0 — []
+PASS 360×640 cat_sheet: 文字或區塊重疊 0 — []
+PASS 360×640 分類: 美食&食品 → 18 家 — 18
+PASS 360×640 分類: 選 1 個後，面板裡 11 個 chip 與「完成」位置大小完全沒變（選取不換字重、不換行） — {"chips":12}
+PASS 360×640 分類: 選 1 個後，標題／地圖／圖例／篩選列每個元素位置大小完全沒變 — {"moved":[]}
+PASS 360×640 cat_sheet_selected: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 360×640 cat_sheet_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 cat_sheet_selected: 文字裁切／橫向溢出 0 — []
+PASS 360×640 cat_sheet_selected: 文字或區塊重疊 0 — []
+PASS 360×640 分類: 選 3 個（女裝、運動用品、鞋子&包包）→ 42 家，入口顯示「分類 3」且文字沒被裁 — {"count":42,"entry":{"text":"分類 3","has":true,"sw":62,"cw":62}}
+PASS 360×640 分類: 選 3 個後面板 chip 位置大小沒變；關面板後固定區塊每個元素位置大小完全沒變（版面跳動 0 個元素） — {"moved":[],"elements":26}
+PASS 360×640 分類: 篩選後列表回到最上面（不會停在舊的捲動位置）、頁面沒被捲動 — {"scrollTop":0}
+PASS 360×640 cat_selected: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 cat_selected: 文字裁切／橫向溢出 0 — []
+PASS 360×640 cat_selected: 文字或區塊重疊 0 — []
+PASS 360×640 分類: 11 個全選 → 入口「分類 11」沒被裁、固定區塊沒變、回到 111 家 — {"text":"分類 11","sw":62,"cw":62}
+PASS 360×640 cat_all: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 cat_all: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 cat_all: 文字裁切／橫向溢出 0 — []
+PASS 360×640 cat_all: 文字或區塊重疊 0 — []
+PASS 360×640 清除: 回到 111、入口回到「分類」
+PASS 360×640 filter_women: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 filter_women: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 filter_women: 文字裁切／橫向溢出 0 — []
+PASS 360×640 filter_women: 文字或區塊重疊 0 — []
+PASS 360×640 對象: 男裝 33／女裝 47／童裝 13 家數正確（女裝 47），點選前後固定區塊沒變 — []
+PASS 360×640 樓層: 2F 只剩 2F 店、平面圖切到 2F、固定區塊沒變 — {"f2":58,"moved":[]}
+PASS 360×640 filter_promo_own: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 filter_promo_own: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 filter_promo_own: 文字裁切／橫向溢出 0 — []
+PASS 360×640 filter_promo_own: 文字或區塊重疊 0 — []
+PASS 360×640 促銷篩選: 12/15 有促銷 31／店家促銷 14／只有條件式 17／期間不明 11，按鈕文字沒被裁、固定區塊沒變 — []
+PASS 360×640 搜尋: coach → 2，固定區塊沒變 — 2
+PASS 360×640 search: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 search: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 search: 文字裁切／橫向溢出 0 — []
+PASS 360×640 search: 文字或區塊重疊 0 — []
+PASS 360×640 搜尋: 用促銷內容「TWINS DAY」可找到 ZWILLING
+PASS 360×640 搜尋: 沒有結果時顯示「沒有符合的店家」、固定區塊沒變
+PASS 360×640 empty: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 360×640 empty: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 empty: 文字裁切／橫向溢出 0 — []
+PASS 360×640 empty: 文字或區塊重疊 0 — []
+PASS 360×640 清除: 回到 111、搜尋框清空
+PASS 360×640 排序: 切換後第一張卡不同 — ["23区","Samsonite"]
+PASS 360×640 ⓘ: 說明面板打開，有圖例、操作說明、促銷資料來源（2026-12-15 與四份檔名）
+PASS 360×640 info_sheet: 主要觸控全部 ≥44×44 — {"controls":0,"under44":[]}
+PASS 360×640 info_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 info_sheet: 文字裁切／橫向溢出 0 — []
+PASS 360×640 info_sheet: 文字或區塊重疊 0 — []
+PASS 360×640 平面圖: 1F 標記 52 個，計數「1F 符合 53/53」 — {"markers":52,"info":"1F 符合 53/53"}
+PASS 360×640 平面圖: 2F 標記 58 個（1F＋2F＝110）
+PASS 360×640 點店家（平面圖）: 點標記 → 列表捲到那家店的卡片（店名、簡介與資料相同、黃框），標記變選取並出現店名標籤 — {"sel":true,"top":12.2,"inView":true,"name":true,"desc":true,"mk":1,"lbl":true}
+PASS 360×640 map_2d_marker: 主要觸控全部 ≥44×44 — {"controls":18,"under44":[]}
+PASS 360×640 map_2d_marker: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_2d_marker: 文字裁切／橫向溢出 0 — []
+PASS 360×640 map_2d_marker: 文字或區塊重疊 0 — []
+PASS 360×640 點店家: 選取的店不符合篩選時，列表最上面另外顯示那張卡並註明 — {"shown":true,"id":31,"inCards":false,"text":"選取的店（不符合目前篩選）"}
+PASS 360×640 selected_filtered_out: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 360×640 selected_filtered_out: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 selected_filtered_out: 文字裁切／橫向溢出 0 — []
+PASS 360×640 selected_filtered_out: 文字或區塊重疊 0 — []
+PASS 360×640 點店家: ✕ 取消選取
+PASS 360×640 定位: 卡片「在地圖定位」→ 平面圖切到 2F、PUMA 的選取標記在地圖可視區內、卡片有促銷標示 — {"floor":"2F","name":"PUMA OUTLET","mkIn":true,"cardSel":true}
+PASS 360×640 locate: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 360×640 locate: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 locate: 文字裁切／橫向溢出 0 — []
+PASS 360×640 locate: 文字或區塊重疊 0 — []
+PASS 360×640 平面圖: 雙指張開 60→180px → 地圖放大約 3 倍，頁面本身沒有被放大、沒有誤選店家 — {"scale":[0.20600000000000002,0.618]}
+PASS 360×640 平面圖: 雙指併攏 180→90px → 縮小一半；＋／－／全圖按鈕仍可用 — {"scale":0.309}
+PASS 360×640 立體: 切到立體視圖後固定區塊位置大小不變（只有計數文字與圖例內容換成立體用的） — {"moved":["#mapinfo","#legend3d"]}
+PASS 360×640 立體: 預設 rx 50／rz −18／gap 140 — {"rx":50,"rz":-18,"gap":140}
+PASS 360×640 立體: 1F/2F 切換隱藏、計數「符合 1F a、2F b」、滑桿預設收起 — 符合 1F 53、2F 58
+PASS 360×640 立體: Three.js r159 由 vendor/three.min.js 載入，頁面沒有對外連線 — {"revision":"159","externalRequests":[]}
+PASS 360×640 立體: 畫布有畫出內容（WebGL） — {"canvas":[720,344],"drawnPixels":54275}
+PASS 360×640 立體: 兩層樓板（含建築高度）＋兩個 .fltag 聯集四周 ≥12 — {"stage":[0,81,360,253],"union":{"left":96.1,"top":12.8,"right":96.1,"bottom":12.6}}
+PASS 360×640 立體: 畫布上實際畫出的像素範圍四周 ≥12 — {"pixels":54275,"left":109.5,"top":20.5,"right":97,"bottom":12.5}
+PASS 360×640 立體: 兩個 .fltag 各自四邊 ≥12 — {"2F":{"rect":[96.1,93.8,134.8,121.8],"pad":{"left":96.1,"top":12.8,"right":225.2,"bottom":131.2}},"1F":{"rect":[105.4,155.6,144.1,183.6],"pad":{"left":105.4,"top":74.6,"right":215.9,"bottom":69.4}}}
+PASS 360×640 立體: 已放到最大（聯集寬或高用滿舞台 −25＝兩邊各留 12.5，誤差 ≤1） — {"left":96.1,"top":12.8,"right":96.1,"bottom":12.6}
+PASS 360×640 圖例: 11 個分類、顏色＝CATS[].color，另有「不符合篩選」「選取的店」 — ["女裝","男裝","男裝／女裝","童裝","運動用品&戶外活動用品","鞋子&包包","流行商品","周邊&綜藝","手錶&配件","美食&食品","服務","灰色矮塊＝不符合篩選","黃色底座＝選取的店"]
+PASS 360×640 圖例: 在地圖正下方、篩選列上方、左右不超出畫面；可以左右滑到最後一項 — {"legend":[0,253,360,279]}
+PASS 360×640 立體: 建築 110 個＝有座標的 110 家（id 一一對應、不重複），1F 52／2F 58 — {"buildings":110}
+PASS 360×640 立體: 每個建築的位置＝該店 DATA 座標（x,y 誤差 ≤0.01）、樓層相同
+PASS 360×640 立體: 未篩選時每個建築的頂面顏色＝該店主分類色（CATS[].color）
+PASS 360×640 立體: 預設角度下沒有建築（頂面中心）被樓層標籤或右上按鈕蓋住 — []
+PASS 360×640 map_3d: 主要觸控全部 ≥44×44 — {"controls":19,"under44":[]}
+PASS 360×640 map_3d: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_3d: 文字裁切／橫向溢出 0 — []
+PASS 360×640 map_3d: 文字或區塊重疊 0 — []
+PASS 360×640 雙指縮放: 兩指張開 70→175px（2.5 倍）→ 立體視圖 zoom 1→2.5、相機距離變 1/2.5 — {"zoom":[1,2.5],"camDist":[2761.9,1116.7]}
+PASS 360×640 雙指縮放: 畫面真的變大（同層兩家店在畫面上的距離變成 >2 倍、畫出的像素變多） — {"sepPx":[80.3,192.4],"pixels":[54275,143412]}
+PASS 360×640 雙指縮放: 兩指中點底下的那家店留在原地（位移 ≤4px）、角度沒變、沒有誤選店家、頁面本身沒被放大 — {"anchorMoved":0.3}
+PASS 360×640 map_3d_pinch_zoomed: 主要觸控全部 ≥44×44 — {"controls":19,"under44":[]}
+PASS 360×640 map_3d_pinch_zoomed: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_3d_pinch_zoomed: 文字裁切／橫向溢出 0 — []
+PASS 360×640 map_3d_pinch_zoomed: 文字或區塊重疊 0 — []
+PASS 360×640 雙指平移: 放大後兩指一起移動 (40,25)px → 手指底下的店跟著移動（誤差 ≤4px）、倍率不變 — {"moved":[40,25]}
+PASS 360×640 雙指縮放: 兩指併攏 200→100px → zoom 2.5→1.25 — 1.25
+PASS 360×640 雙指縮放: 繼續併攏不會小於 1 倍，回到 1 倍時自動置中放到最大（邊距 ≥12、相機距離回到初始 ±0.5%） — {"zoom":1,"min":12.6}
+PASS 360×640 雙指縮放: 上限 6 倍 — 6
+PASS 360×640 ＋／－: ＋ 放大 1.5 倍、再按 2.25 倍，－ 兩次回到 1 倍後邊距仍 ≥12 — {"zoomIn":[1.5,2.25],"zoomOut":1,"min":12.6}
+PASS 360×640 ＋／－: 雙指放大 2 倍後按 ＋ → 3 倍；「重設」回到 1 倍、預設角度、放到最大 — {"mix":3,"zoom":1}
+PASS 360×640 立體: 單指拖曳旋轉（rx 50→68、rz −18→22），拖曳中與放開後邊距 ≥12，不會誤選店家 — {"rx":68,"rz":22,"minDuring":12.5,"minAfter":12.5}
+PASS 360×640 調整: 按「調整」打開滑桿，疊在立體視圖底部，固定區塊位置大小不變 — {"open":true,"inside":true}
+PASS 360×640 map_3d_adjust: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 360×640 map_3d_adjust: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_3d_adjust: 文字裁切／橫向溢出 0 — []
+PASS 360×640 map_3d_adjust: 文字或區塊重疊 0 — []
+PASS 360×640 調整: 滑桿 312 組（樓板含建築＋.fltag）最小邊距 ≥12 — {"n":312,"bad":0,"min":12.543846130371094}
+PASS 360×640 點店家（立體）: 觸控點建築 → 列表捲到那家店的卡片（店名、簡介、黃框）、該建築加黃色底座與店名標籤（試 6 家，至少 90% 點得到） — {"tried":6,"ok":6,"miss":[]}
+PASS 360×640 map_3d_building: 主要觸控全部 ≥44×44 — {"controls":17,"under44":[]}
+PASS 360×640 map_3d_building: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_3d_building: 文字裁切／橫向溢出 0 — []
+PASS 360×640 map_3d_building: 文字或區塊重疊 0 — []
+PASS 360×640 點卡片: 列表的卡片點一下 → 立體視圖標出那家店，列表不會自己捲走 — {"id":1,"sel":[1],"scrollTop":0}
+PASS 360×640 點卡片: 再點一次取消選取，黃色底座消失
+PASS 360×640 卡片: 「詳細」展開判定依據／官方原文／電話／位置依據
+PASS 360×640 card_more: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 360×640 card_more: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 card_more: 文字裁切／橫向溢出 0 — []
+PASS 360×640 card_more: 文字或區塊重疊 0 — []
+PASS 360×640 立體＋分類: 選 3 個分類後，亮著的建築＝符合且有座標的 42 家，其餘變灰色矮塊；固定區塊位置大小和篩選前相同 — {"lit":42,"info":"符合 1F 16、2F 26","moved":[]}
+PASS 360×640 map_3d_cat_selected: 主要觸控全部 ≥44×44 — {"controls":19,"under44":[]}
+PASS 360×640 map_3d_cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 360×640 map_3d_cat_selected: 文字裁切／橫向溢出 0 — []
+PASS 360×640 map_3d_cat_selected: 文字或區塊重疊 0 — []
+PASS 360×640 立體＋促銷: 「12/15 有促銷」亮著的是有座標的當天有效 30 家 — 30
+PASS 360×640 沒有對外連線（除 file:）、JS 錯誤 0 — {"ext":[],"errs":[]}
+PASS 430×932 合併: 地圖和店家列表在同一畫面（沒有「店家列表／樓層圖」切換列），地圖在上、列表在下 — {"mapH":319,"listH":397,"markers":52,"cards":111}
+PASS 430×932 合併: 整頁不捲動（scrollHeight ≤ 視窗高、scrollWidth ≤ 視窗寬），列表底邊＝視窗底 — {"listBottom":932}
+PASS 430×932 列表: 預設 111 家
+PASS 430×932 列表: 內容比可視區長、overflow-y 是 scroll（自己捲） — {"scrollH":34562,"clientH":397}
+PASS 430×932 卷軸: 沒捲動時就看得到（軌道 16px、捲動塊 ≥6px 寬 ≥36px 高、在列表右緣內、顏色和軌道不同） — {"rail":[414,535,16,397],"thumb":[419,535,7,36],"thumbBg":"rgb(123, 135, 148)","railBg":"rgb(230, 234, 239)"}
+PASS 430×932 default: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 430×932 default: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 default: 文字裁切／橫向溢出 0 — []
+PASS 430×932 default: 文字或區塊重疊 0 — []
+PASS 430×932 捲動: 手指在列表上往上滑 → 列表 scrollTop 變大、卡片往上移 — {"scrollTop":538,"firstCardTop":[679.8,141.8]}
+PASS 430×932 固定: 列表捲動後，標題／地圖／圖例／篩選列每個元素位置完全沒變、window.scrollY 仍為 0 — {"moved":[],"elements":26}
+PASS 430×932 卷軸: 捲動後捲動塊跟著往下移 — {"thumbTop":[535,540.7]}
+PASS 430×932 捲動: 可以捲到最底（scrollTop＝scrollHeight−clientHeight），捲動塊到軌道底，地圖仍然沒動 — {"scrollTop":34165,"max":34165}
+PASS 430×932 卷軸: 手指拖捲動塊 60px → 列表照比例捲動（誤差 ≤3%） — {"scrollTop":5678,"expect":5678.4}
+PASS 430×932 list_scrolled: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 430×932 list_scrolled: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 list_scrolled: 文字裁切／橫向溢出 0 — []
+PASS 430×932 list_scrolled: 文字或區塊重疊 0 — []
+PASS 430×932 固定: 手指在地圖上滑只移動地圖內容，頁面與列表都不捲 — {"listScrollTop":500}
+PASS 430×932 分類面板: 打開、11 個分類 chip
+PASS 430×932 cat_sheet: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 430×932 cat_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 cat_sheet: 文字裁切／橫向溢出 0 — []
+PASS 430×932 cat_sheet: 文字或區塊重疊 0 — []
+PASS 430×932 分類: 美食&食品 → 18 家 — 18
+PASS 430×932 分類: 選 1 個後，面板裡 11 個 chip 與「完成」位置大小完全沒變（選取不換字重、不換行） — {"chips":12}
+PASS 430×932 分類: 選 1 個後，標題／地圖／圖例／篩選列每個元素位置大小完全沒變 — {"moved":[]}
+PASS 430×932 cat_sheet_selected: 主要觸控全部 ≥44×44 — {"controls":12,"under44":[]}
+PASS 430×932 cat_sheet_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 cat_sheet_selected: 文字裁切／橫向溢出 0 — []
+PASS 430×932 cat_sheet_selected: 文字或區塊重疊 0 — []
+PASS 430×932 分類: 選 3 個（女裝、運動用品、鞋子&包包）→ 42 家，入口顯示「分類 3」且文字沒被裁 — {"count":42,"entry":{"text":"分類 3","has":true,"sw":62,"cw":62}}
+PASS 430×932 分類: 選 3 個後面板 chip 位置大小沒變；關面板後固定區塊每個元素位置大小完全沒變（版面跳動 0 個元素） — {"moved":[],"elements":26}
+PASS 430×932 分類: 篩選後列表回到最上面（不會停在舊的捲動位置）、頁面沒被捲動 — {"scrollTop":0}
+PASS 430×932 cat_selected: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 430×932 cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 cat_selected: 文字裁切／橫向溢出 0 — []
+PASS 430×932 cat_selected: 文字或區塊重疊 0 — []
+PASS 430×932 分類: 11 個全選 → 入口「分類 11」沒被裁、固定區塊沒變、回到 111 家 — {"text":"分類 11","sw":62,"cw":62}
+PASS 430×932 cat_all: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 430×932 cat_all: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 cat_all: 文字裁切／橫向溢出 0 — []
+PASS 430×932 cat_all: 文字或區塊重疊 0 — []
+PASS 430×932 清除: 回到 111、入口回到「分類」
+PASS 430×932 filter_women: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 430×932 filter_women: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 filter_women: 文字裁切／橫向溢出 0 — []
+PASS 430×932 filter_women: 文字或區塊重疊 0 — []
+PASS 430×932 對象: 男裝 33／女裝 47／童裝 13 家數正確（女裝 47），點選前後固定區塊沒變 — []
+PASS 430×932 樓層: 2F 只剩 2F 店、平面圖切到 2F、固定區塊沒變 — {"f2":58,"moved":[]}
+PASS 430×932 filter_promo_own: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 430×932 filter_promo_own: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 filter_promo_own: 文字裁切／橫向溢出 0 — []
+PASS 430×932 filter_promo_own: 文字或區塊重疊 0 — []
+PASS 430×932 促銷篩選: 12/15 有促銷 31／店家促銷 14／只有條件式 17／期間不明 11，按鈕文字沒被裁、固定區塊沒變 — []
+PASS 430×932 搜尋: coach → 2，固定區塊沒變 — 2
+PASS 430×932 search: 主要觸控全部 ≥44×44 — {"controls":20,"under44":[]}
+PASS 430×932 search: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 search: 文字裁切／橫向溢出 0 — []
+PASS 430×932 search: 文字或區塊重疊 0 — []
+PASS 430×932 搜尋: 用促銷內容「TWINS DAY」可找到 ZWILLING
+PASS 430×932 搜尋: 沒有結果時顯示「沒有符合的店家」、固定區塊沒變
+PASS 430×932 empty: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 430×932 empty: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 empty: 文字裁切／橫向溢出 0 — []
+PASS 430×932 empty: 文字或區塊重疊 0 — []
+PASS 430×932 清除: 回到 111、搜尋框清空
+PASS 430×932 排序: 切換後第一張卡不同 — ["23区","Samsonite"]
+PASS 430×932 ⓘ: 說明面板打開，有圖例、操作說明、促銷資料來源（2026-12-15 與四份檔名）
+PASS 430×932 info_sheet: 主要觸控全部 ≥44×44 — {"controls":1,"under44":[]}
+PASS 430×932 info_sheet: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 info_sheet: 文字裁切／橫向溢出 0 — []
+PASS 430×932 info_sheet: 文字或區塊重疊 0 — []
+PASS 430×932 平面圖: 1F 標記 52 個，計數「1F 符合 53/53」 — {"markers":52,"info":"1F 符合 53/53"}
+PASS 430×932 平面圖: 2F 標記 58 個（1F＋2F＝110）
+PASS 430×932 點店家（平面圖）: 點標記 → 列表捲到那家店的卡片（店名、簡介與資料相同、黃框），標記變選取並出現店名標籤 — {"sel":true,"top":12.3,"inView":true,"name":true,"desc":true,"mk":1,"lbl":true}
+PASS 430×932 map_2d_marker: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 430×932 map_2d_marker: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_2d_marker: 文字裁切／橫向溢出 0 — []
+PASS 430×932 map_2d_marker: 文字或區塊重疊 0 — []
+PASS 430×932 點店家: 選取的店不符合篩選時，列表最上面另外顯示那張卡並註明 — {"shown":true,"id":30,"inCards":false,"text":"選取的店（不符合目前篩選）"}
+PASS 430×932 selected_filtered_out: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 430×932 selected_filtered_out: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 selected_filtered_out: 文字裁切／橫向溢出 0 — []
+PASS 430×932 selected_filtered_out: 文字或區塊重疊 0 — []
+PASS 430×932 點店家: ✕ 取消選取
+PASS 430×932 定位: 卡片「在地圖定位」→ 平面圖切到 2F、PUMA 的選取標記在地圖可視區內、卡片有促銷標示 — {"floor":"2F","name":"PUMA OUTLET","mkIn":true,"cardSel":true}
+PASS 430×932 locate: 主要觸控全部 ≥44×44 — {"controls":23,"under44":[]}
+PASS 430×932 locate: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 locate: 文字裁切／橫向溢出 0 — []
+PASS 430×932 locate: 文字或區塊重疊 0 — []
+PASS 430×932 平面圖: 雙指張開 60→180px → 地圖放大約 3 倍，頁面本身沒有被放大、沒有誤選店家 — {"scale":[0.381,1.143]}
+PASS 430×932 平面圖: 雙指併攏 180→90px → 縮小一半；＋／－／全圖按鈕仍可用 — {"scale":0.5710000000000001}
+PASS 430×932 立體: 切到立體視圖後固定區塊位置大小不變（只有計數文字與圖例內容換成立體用的） — {"moved":["#mapinfo","#legend3d"]}
+PASS 430×932 立體: 預設 rx 50／rz −18／gap 140 — {"rx":50,"rz":-18,"gap":140}
+PASS 430×932 立體: 1F/2F 切換隱藏、計數「符合 1F a、2F b」、滑桿預設收起 — 符合 1F 53、2F 58
+PASS 430×932 立體: Three.js r159 由 vendor/three.min.js 載入，頁面沒有對外連線 — {"revision":"159","externalRequests":[]}
+PASS 430×932 立體: 畫布有畫出內容（WebGL） — {"canvas":[860,636],"drawnPixels":222230}
+PASS 430×932 立體: 兩層樓板（含建築高度）＋兩個 .fltag 聯集四周 ≥12 — {"stage":[0,81,430,399],"union":{"left":52.5,"top":12.7,"right":53.4,"bottom":12.8}}
+PASS 430×932 立體: 畫布上實際畫出的像素範圍四周 ≥12 — {"pixels":222230,"left":60.5,"top":22,"right":55.5,"bottom":12.5}
+PASS 430×932 立體: 兩個 .fltag 各自四邊 ≥12 — {"2F":{"rect":[52.5,115,91.1,143],"pad":{"left":52.5,"top":34,"right":338.9,"bottom":256}},"1F":{"rect":[75,241.8,113.7,269.8],"pad":{"left":75,"top":160.8,"right":316.3,"bottom":129.2}}}
+PASS 430×932 立體: 已放到最大（聯集寬或高用滿舞台 −25＝兩邊各留 12.5，誤差 ≤1） — {"left":52.5,"top":12.7,"right":53.4,"bottom":12.8}
+PASS 430×932 圖例: 11 個分類、顏色＝CATS[].color，另有「不符合篩選」「選取的店」 — ["女裝","男裝","男裝／女裝","童裝","運動用品&戶外活動用品","鞋子&包包","流行商品","周邊&綜藝","手錶&配件","美食&食品","服務","灰色矮塊＝不符合篩選","黃色底座＝選取的店"]
+PASS 430×932 圖例: 在地圖正下方、篩選列上方、左右不超出畫面；可以左右滑到最後一項 — {"legend":[0,399,430,425]}
+PASS 430×932 立體: 建築 110 個＝有座標的 110 家（id 一一對應、不重複），1F 52／2F 58 — {"buildings":110}
+PASS 430×932 立體: 每個建築的位置＝該店 DATA 座標（x,y 誤差 ≤0.01）、樓層相同
+PASS 430×932 立體: 未篩選時每個建築的頂面顏色＝該店主分類色（CATS[].color）
+PASS 430×932 立體: 預設角度下沒有建築（頂面中心）被樓層標籤或右上按鈕蓋住 — []
+PASS 430×932 map_3d: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 430×932 map_3d: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_3d: 文字裁切／橫向溢出 0 — []
+PASS 430×932 map_3d: 文字或區塊重疊 0 — []
+PASS 430×932 雙指縮放: 兩指張開 70→175px（2.5 倍）→ 立體視圖 zoom 1→2.5、相機距離變 1/2.5 — {"zoom":[1,2.5],"camDist":[2502.2,1003.7]}
+PASS 430×932 雙指縮放: 畫面真的變大（同層兩家店在畫面上的距離變成 >2 倍、畫出的像素變多） — {"sepPx":[127.5,304.5],"pixels":[222230,381877]}
+PASS 430×932 雙指縮放: 兩指中點底下的那家店留在原地（位移 ≤4px）、角度沒變、沒有誤選店家、頁面本身沒被放大 — {"anchorMoved":0.2}
+PASS 430×932 map_3d_pinch_zoomed: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 430×932 map_3d_pinch_zoomed: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_3d_pinch_zoomed: 文字裁切／橫向溢出 0 — []
+PASS 430×932 map_3d_pinch_zoomed: 文字或區塊重疊 0 — []
+PASS 430×932 雙指平移: 放大後兩指一起移動 (40,25)px → 手指底下的店跟著移動（誤差 ≤4px）、倍率不變 — {"moved":[40,25]}
+PASS 430×932 雙指縮放: 兩指併攏 200→100px → zoom 2.5→1.25 — 1.25
+PASS 430×932 雙指縮放: 繼續併攏不會小於 1 倍，回到 1 倍時自動置中放到最大（邊距 ≥12、相機距離回到初始 ±0.5%） — {"zoom":1,"min":12.7}
+PASS 430×932 雙指縮放: 上限 6 倍 — 6
+PASS 430×932 ＋／－: ＋ 放大 1.5 倍、再按 2.25 倍，－ 兩次回到 1 倍後邊距仍 ≥12 — {"zoomIn":[1.5,2.25],"zoomOut":1,"min":12.7}
+PASS 430×932 ＋／－: 雙指放大 2 倍後按 ＋ → 3 倍；「重設」回到 1 倍、預設角度、放到最大 — {"mix":3,"zoom":1}
+PASS 430×932 立體: 單指拖曳旋轉（rx 50→68、rz −18→22），拖曳中與放開後邊距 ≥12，不會誤選店家 — {"rx":68,"rz":22,"minDuring":17.3,"minAfter":20.6}
+PASS 430×932 調整: 按「調整」打開滑桿，疊在立體視圖底部，固定區塊位置大小不變 — {"open":true,"inside":true}
+PASS 430×932 map_3d_adjust: 主要觸控全部 ≥44×44 — {"controls":25,"under44":[]}
+PASS 430×932 map_3d_adjust: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_3d_adjust: 文字裁切／橫向溢出 0 — []
+PASS 430×932 map_3d_adjust: 文字或區塊重疊 0 — []
+PASS 430×932 調整: 滑桿 312 組（樓板含建築＋.fltag）最小邊距 ≥12 — {"n":312,"bad":0,"min":12.566461137879912}
+PASS 430×932 點店家（立體）: 觸控點建築 → 列表捲到那家店的卡片（店名、簡介、黃框）、該建築加黃色底座與店名標籤（試 6 家，至少 90% 點得到） — {"tried":6,"ok":6,"miss":[]}
+PASS 430×932 map_3d_building: 主要觸控全部 ≥44×44 — {"controls":21,"under44":[]}
+PASS 430×932 map_3d_building: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_3d_building: 文字裁切／橫向溢出 0 — []
+PASS 430×932 map_3d_building: 文字或區塊重疊 0 — []
+PASS 430×932 點卡片: 列表的卡片點一下 → 立體視圖標出那家店，列表不會自己捲走 — {"id":1,"sel":[1],"scrollTop":0}
+PASS 430×932 點卡片: 再點一次取消選取，黃色底座消失
+PASS 430×932 卡片: 「詳細」展開判定依據／官方原文／電話／位置依據
+PASS 430×932 card_more: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 430×932 card_more: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 card_more: 文字裁切／橫向溢出 0 — []
+PASS 430×932 card_more: 文字或區塊重疊 0 — []
+PASS 430×932 立體＋分類: 選 3 個分類後，亮著的建築＝符合且有座標的 42 家，其餘變灰色矮塊；固定區塊位置大小和篩選前相同 — {"lit":42,"info":"符合 1F 16、2F 26","moved":[]}
+PASS 430×932 map_3d_cat_selected: 主要觸控全部 ≥44×44 — {"controls":22,"under44":[]}
+PASS 430×932 map_3d_cat_selected: 相鄰觸控間距 ≥8 — {"under8":[]}
+PASS 430×932 map_3d_cat_selected: 文字裁切／橫向溢出 0 — []
+PASS 430×932 map_3d_cat_selected: 文字或區塊重疊 0 — []
+PASS 430×932 立體＋促銷: 「12/15 有促銷」亮著的是有座標的當天有效 30 家 — 30
+PASS 430×932 沒有對外連線（除 file:）、JS 錯誤 0 — {"ext":[],"errs":[]}
+PASS 退路: 擋掉 vendor/three.min.js 時列表 111 家、平面圖標記照常、立體視圖顯示說明文字、JS 錯誤 0 — {"list":111,"markers2d":52,"errs":[]}
+
+結果：474 通過／0 失敗（共 474 項）
