@@ -1,0 +1,1212 @@
+{
+ "360": {
+  "chrome": {
+   "header.top": [
+    0,
+    0,
+    360,
+    28
+   ],
+   ".maphead": [
+    0,
+    28,
+    360,
+    52
+   ],
+   "#viewSeg": [
+    8,
+    32,
+    132,
+    44
+   ],
+   "#infoBtn": [
+    308,
+    32,
+    44,
+    44
+   ],
+   "#mapstage": [
+    0,
+    80,
+    360,
+    173
+   ],
+   "#legendbar": [
+    0,
+    253,
+    360,
+    26
+   ],
+   "#mapinfo": [
+    0,
+    258.5,
+    92,
+    16
+   ],
+   "#legend3d": [
+    92,
+    258.5,
+    268,
+    16
+   ],
+   "#listbar": [
+    0,
+    280,
+    360,
+    109
+   ],
+   "#q": [
+    8,
+    286,
+    112,
+    44
+   ],
+   "#catEntry": [
+    128,
+    286,
+    64,
+    44
+   ],
+   "#promoEntry": [
+    200,
+    286,
+    92,
+    44
+   ],
+   "#reset": [
+    300,
+    286,
+    52,
+    44
+   ],
+   "#filterRow": [
+    8,
+    338,
+    344,
+    44
+   ],
+   "#floorSeg": [
+    8,
+    338,
+    132,
+    44
+   ],
+   "#listwrap": [
+    0,
+    389,
+    360,
+    251
+   ],
+   "#list": [
+    0,
+    389,
+    360,
+    251
+   ],
+   "#rail": [
+    344,
+    389,
+    16,
+    251
+   ],
+   "ctl0:平面": [
+    8,
+    32,
+    58,
+    44
+   ],
+   "ctl1:立體": [
+    66,
+    32,
+    74,
+    44
+   ],
+   "ctl2:全部": [
+    8,
+    338,
+    44,
+    44
+   ],
+   "ctl3:1F": [
+    52,
+    338,
+    44,
+    44
+   ],
+   "ctl4:2F": [
+    96,
+    338,
+    44,
+    44
+   ],
+   "ctl5:男裝": [
+    148,
+    338,
+    46,
+    44
+   ],
+   "ctl6:女裝": [
+    202,
+    338,
+    46,
+    44
+   ],
+   "ctl7:童裝": [
+    256,
+    338,
+    46,
+    44
+   ]
+  },
+  "list": {
+   "top": 389,
+   "bottom": 640,
+   "h": 251,
+   "scrollTop": 0,
+   "scrollH": 37113,
+   "clientH": 251,
+   "overflowY": "scroll",
+   "pageY": 0,
+   "innerH": 640,
+   "thumb": [
+    349,
+    389,
+    7,
+    36
+   ],
+   "rail": [
+    344,
+    389,
+    16,
+    251
+   ],
+   "thumbBg": "rgb(123, 135, 148)",
+   "railBg": "rgb(230, 234, 239)",
+   "firstCardTop": 533.8,
+   "fullCards": 0,
+   "cardH": [
+    195,
+    456,
+    217
+   ]
+  },
+  "default": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "list_scrolled": {
+   "touchN": 19,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_sheet": {
+   "touchN": 12,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_sheet_selected": {
+   "touchN": 12,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_selected": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_all": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "filter_women": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "filter_promo_own": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "search": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "empty": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "info_sheet": {
+   "touchN": 0,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_2d_marker": {
+   "touchN": 18,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "selected_filtered_out": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "locate": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "d3": {
+   "stage": [
+    0,
+    81,
+    360,
+    253
+   ],
+   "dist": 2761.9,
+   "camDist": 2761.9,
+   "zoom": 1,
+   "pan": [
+    0,
+    0,
+    0
+   ],
+   "rx": 50,
+   "rz": -18,
+   "gap": 140,
+   "union": {
+    "left": 96.1,
+    "top": 12.8,
+    "right": 96.1,
+    "bottom": 12.6
+   },
+   "tags": {
+    "2F": {
+     "rect": [
+      96.1,
+      93.8,
+      134.8,
+      121.8
+     ],
+     "pad": {
+      "left": 96.1,
+      "top": 12.8,
+      "right": 225.2,
+      "bottom": 131.2
+     }
+    },
+    "1F": {
+     "rect": [
+      105.4,
+      155.6,
+      144.1,
+      183.6
+     ],
+     "pad": {
+      "left": 105.4,
+      "top": 74.6,
+      "right": 215.9,
+      "bottom": 69.4
+     }
+    }
+   },
+   "tagMin": 12.8,
+   "min": 12.6,
+   "sel": [],
+   "drawn": {
+    "pixels": 54275,
+    "left": 109.5,
+    "top": 20.5,
+    "right": 97,
+    "bottom": 12.5
+   },
+   "canvas": [
+    720,
+    344
+   ]
+  },
+  "map_3d": {
+   "touchN": 19,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_pinch_zoomed": {
+   "touchN": 19,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_adjust": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_building": {
+   "touchN": 17,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "card_more": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_cat_selected": {
+   "touchN": 19,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  }
+ },
+ "390": {
+  "chrome": {
+   "header.top": [
+    0,
+    0,
+    390,
+    28
+   ],
+   ".maphead": [
+    0,
+    28,
+    390,
+    52
+   ],
+   "#viewSeg": [
+    8,
+    32,
+    132,
+    44
+   ],
+   "#infoBtn": [
+    338,
+    32,
+    44,
+    44
+   ],
+   "#mapstage": [
+    0,
+    80,
+    390,
+    275
+   ],
+   "#legendbar": [
+    0,
+    355,
+    390,
+    26
+   ],
+   "#mapinfo": [
+    0,
+    360.5,
+    92,
+    16
+   ],
+   "#legend3d": [
+    92,
+    360.5,
+    298,
+    16
+   ],
+   "#listbar": [
+    0,
+    382,
+    390,
+    109
+   ],
+   "#q": [
+    8,
+    388,
+    142,
+    44
+   ],
+   "#catEntry": [
+    158,
+    388,
+    64,
+    44
+   ],
+   "#promoEntry": [
+    230,
+    388,
+    92,
+    44
+   ],
+   "#reset": [
+    330,
+    388,
+    52,
+    44
+   ],
+   "#filterRow": [
+    8,
+    440,
+    374,
+    44
+   ],
+   "#floorSeg": [
+    8,
+    440,
+    132,
+    44
+   ],
+   "#listwrap": [
+    0,
+    491,
+    390,
+    353
+   ],
+   "#list": [
+    0,
+    491,
+    390,
+    353
+   ],
+   "#rail": [
+    374,
+    491,
+    16,
+    353
+   ],
+   "ctl0:平面": [
+    8,
+    32,
+    58,
+    44
+   ],
+   "ctl1:立體": [
+    66,
+    32,
+    74,
+    44
+   ],
+   "ctl2:全部": [
+    8,
+    440,
+    44,
+    44
+   ],
+   "ctl3:1F": [
+    52,
+    440,
+    44,
+    44
+   ],
+   "ctl4:2F": [
+    96,
+    440,
+    44,
+    44
+   ],
+   "ctl5:男裝": [
+    148,
+    440,
+    70.36,
+    44
+   ],
+   "ctl6:女裝": [
+    226.36,
+    440,
+    70.36,
+    44
+   ],
+   "ctl7:童裝": [
+    304.72,
+    440,
+    70.36,
+    44
+   ]
+  },
+  "list": {
+   "top": 491,
+   "bottom": 844,
+   "h": 353,
+   "scrollTop": 0,
+   "scrollH": 35978,
+   "clientH": 353,
+   "overflowY": "scroll",
+   "pageY": 0,
+   "innerH": 844,
+   "thumb": [
+    379,
+    491,
+    7,
+    36
+   ],
+   "rail": [
+    374,
+    491,
+    16,
+    353
+   ],
+   "thumbBg": "rgb(123, 135, 148)",
+   "railBg": "rgb(230, 234, 239)",
+   "firstCardTop": 635.8,
+   "fullCards": 1,
+   "cardH": [
+    195,
+    434,
+    195
+   ]
+  },
+  "default": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "list_scrolled": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_sheet": {
+   "touchN": 12,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_sheet_selected": {
+   "touchN": 12,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_selected": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_all": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "filter_women": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "promo_sheet": {
+   "touchN": 5,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "filter_promo_own": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "search": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "empty": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "info_sheet": {
+   "touchN": 0,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_2d_marker": {
+   "touchN": 19,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "selected_filtered_out": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "locate": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "d3": {
+   "stage": [
+    0,
+    81,
+    390,
+    355
+   ],
+   "dist": 2536.6,
+   "camDist": 2536.6,
+   "zoom": 1,
+   "pan": [
+    0,
+    0,
+    0
+   ],
+   "rx": 50,
+   "rz": -18,
+   "gap": 140,
+   "union": {
+    "left": 55.5,
+    "top": 12.7,
+    "right": 56.3,
+    "bottom": 12.7
+   },
+   "tags": {
+    "2F": {
+     "rect": [
+      55.5,
+      107.7,
+      94.1,
+      135.7
+     ],
+     "pad": {
+      "left": 55.5,
+      "top": 26.7,
+      "right": 295.9,
+      "bottom": 219.3
+     }
+    },
+    "1F": {
+     "rect": [
+      74.2,
+      215.5,
+      112.8,
+      243.5
+     ],
+     "pad": {
+      "left": 74.2,
+      "top": 134.5,
+      "right": 277.2,
+      "bottom": 111.5
+     }
+    }
+   },
+   "tagMin": 26.7,
+   "min": 12.7,
+   "sel": [],
+   "drawn": {
+    "pixels": 160823,
+    "left": 65,
+    "top": 20.5,
+    "right": 58,
+    "bottom": 12.5
+   },
+   "canvas": [
+    780,
+    548
+   ]
+  },
+  "map_3d": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_pinch_zoomed": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_adjust": {
+   "touchN": 25,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_building": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "card_more": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_cat_selected": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  }
+ },
+ "430": {
+  "chrome": {
+   "header.top": [
+    0,
+    0,
+    430,
+    28
+   ],
+   ".maphead": [
+    0,
+    28,
+    430,
+    52
+   ],
+   "#viewSeg": [
+    8,
+    32,
+    132,
+    44
+   ],
+   "#infoBtn": [
+    378,
+    32,
+    44,
+    44
+   ],
+   "#mapstage": [
+    0,
+    80,
+    430,
+    319
+   ],
+   "#legendbar": [
+    0,
+    399,
+    430,
+    26
+   ],
+   "#mapinfo": [
+    0,
+    404.5,
+    92,
+    16
+   ],
+   "#legend3d": [
+    92,
+    404.5,
+    338,
+    16
+   ],
+   "#listbar": [
+    0,
+    426,
+    430,
+    109
+   ],
+   "#q": [
+    8,
+    432,
+    182,
+    44
+   ],
+   "#catEntry": [
+    198,
+    432,
+    64,
+    44
+   ],
+   "#promoEntry": [
+    270,
+    432,
+    92,
+    44
+   ],
+   "#reset": [
+    370,
+    432,
+    52,
+    44
+   ],
+   "#filterRow": [
+    8,
+    484,
+    414,
+    44
+   ],
+   "#floorSeg": [
+    8,
+    484,
+    132,
+    44
+   ],
+   "#listwrap": [
+    0,
+    535,
+    430,
+    397
+   ],
+   "#list": [
+    0,
+    535,
+    430,
+    397
+   ],
+   "#rail": [
+    414,
+    535,
+    16,
+    397
+   ],
+   "ctl0:平面": [
+    8,
+    32,
+    58,
+    44
+   ],
+   "ctl1:立體": [
+    66,
+    32,
+    74,
+    44
+   ],
+   "ctl2:全部": [
+    8,
+    484,
+    44,
+    44
+   ],
+   "ctl3:1F": [
+    52,
+    484,
+    44,
+    44
+   ],
+   "ctl4:2F": [
+    96,
+    484,
+    44,
+    44
+   ],
+   "ctl5:男裝": [
+    148,
+    484,
+    70.36,
+    44
+   ],
+   "ctl6:女裝": [
+    226.36,
+    484,
+    70.36,
+    44
+   ],
+   "ctl7:童裝": [
+    304.72,
+    484,
+    70.36,
+    44
+   ]
+  },
+  "list": {
+   "top": 535,
+   "bottom": 932,
+   "h": 397,
+   "scrollTop": 0,
+   "scrollH": 34562,
+   "clientH": 397,
+   "overflowY": "scroll",
+   "pageY": 0,
+   "innerH": 932,
+   "thumb": [
+    419,
+    535,
+    7,
+    36
+   ],
+   "rail": [
+    414,
+    535,
+    16,
+    397
+   ],
+   "thumbBg": "rgb(123, 135, 148)",
+   "railBg": "rgb(230, 234, 239)",
+   "firstCardTop": 679.8,
+   "fullCards": 1,
+   "cardH": [
+    195,
+    411,
+    195
+   ]
+  },
+  "default": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "list_scrolled": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_sheet": {
+   "touchN": 12,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_sheet_selected": {
+   "touchN": 12,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_selected": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "cat_all": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "filter_women": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "filter_promo_own": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "search": {
+   "touchN": 20,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "empty": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "info_sheet": {
+   "touchN": 1,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_2d_marker": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "selected_filtered_out": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "locate": {
+   "touchN": 23,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "d3": {
+   "stage": [
+    0,
+    81,
+    430,
+    399
+   ],
+   "dist": 2502.2,
+   "camDist": 2502.2,
+   "zoom": 1,
+   "pan": [
+    0,
+    0,
+    0
+   ],
+   "rx": 50,
+   "rz": -18,
+   "gap": 140,
+   "union": {
+    "left": 52.5,
+    "top": 12.7,
+    "right": 53.4,
+    "bottom": 12.8
+   },
+   "tags": {
+    "2F": {
+     "rect": [
+      52.5,
+      115,
+      91.1,
+      143
+     ],
+     "pad": {
+      "left": 52.5,
+      "top": 34,
+      "right": 338.9,
+      "bottom": 256
+     }
+    },
+    "1F": {
+     "rect": [
+      75,
+      241.8,
+      113.7,
+      269.8
+     ],
+     "pad": {
+      "left": 75,
+      "top": 160.8,
+      "right": 316.3,
+      "bottom": 129.2
+     }
+    }
+   },
+   "tagMin": 34,
+   "min": 12.7,
+   "sel": [],
+   "drawn": {
+    "pixels": 222230,
+    "left": 60.5,
+    "top": 22,
+    "right": 55.5,
+    "bottom": 12.5
+   },
+   "canvas": [
+    860,
+    636
+   ]
+  },
+  "map_3d": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_pinch_zoomed": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_adjust": {
+   "touchN": 25,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_building": {
+   "touchN": 21,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "card_more": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  },
+  "map_3d_cat_selected": {
+   "touchN": 22,
+   "small": [],
+   "close": [],
+   "clip": [],
+   "overlap": []
+  }
+ }
+}

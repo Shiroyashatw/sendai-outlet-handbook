@@ -2,46 +2,94 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>三井 Outlet 仙台港 購買手冊</title>
 <style>
-:root{--navy:#0b4a8b;--navy2:#1565b3;--bg:#f3f5f8;--line:#dde3ea;--ink:#1f2933;--muted:#5f6b7a;--hit:#e53935;--sel:#ffb300;--men:#2e7d32;--women:#c2185b;--kids:#ef6c00;--top:calc(48px + env(safe-area-inset-top));--bar:57px}
+:root{--navy:#0b4a8b;--navy2:#1565b3;--bg:#f3f5f8;--line:#dde3ea;--ink:#1f2933;--muted:#5f6b7a;--hit:#e53935;--sel:#ffb300;--men:#2e7d32;--women:#c2185b;--kids:#ef6c00}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:"Liberation Sans","Noto Sans","DejaVu Sans","Noto Sans CJK JP","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;height:100%}
+/* 整頁不捲動：上面是固定的地圖，下面的店家列表（#list）自己捲 */
+body{font-family:"Liberation Sans","Noto Sans","DejaVu Sans","Noto Sans CJK JP","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 a{color:var(--navy2)}
 button,select,input{font-family:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hidden{display:none!important}
-header.top{position:sticky;top:0;z-index:31;height:var(--top);padding:env(safe-area-inset-top) 0 0 12px;background:var(--navy);color:#fff;display:flex;align-items:center}
-header.top h1{flex:1;min-width:0;margin:0;font-size:16px;font-weight:700;white-space:nowrap}
-#infoBtn{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;font-size:22px}
-#listSticky{position:sticky;top:var(--top);z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.05);padding:6px 10px 0;display:flex;flex-direction:column;gap:8px}
-input[type=search]{width:100%;height:44px;padding:0 10px;border:1.5px solid #c5ced8;border-radius:8px;font-size:16px;background:#fff}
-#filterRow,#activeCats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-#filterRow::-webkit-scrollbar,#activeCats::-webkit-scrollbar{display:none}
+header.top{flex:none;padding:calc(4px + env(safe-area-inset-top)) 12px 4px;background:var(--navy);color:#fff}
+header.top h1{margin:0;font-size:14px;line-height:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=search]{height:44px;padding:0 10px;border:1.5px solid #c5ced8;border-radius:8px;font-size:16px;background:#fff}
 .seg{display:inline-flex;flex:none;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--navy)}
-.seg button{border:0;background:none;color:var(--navy);font-size:15px;font-weight:700;min-width:44px;height:44px;padding:0 14px;white-space:nowrap}
+.seg button{border:0;background:none;color:var(--navy);font-size:14px;font-weight:700;min-width:44px;height:44px;padding:0 8px;white-space:nowrap}
 .seg button+button{border-left:2px solid var(--navy)}
 .seg button.on{background:var(--navy);color:#fff}
-.chip{flex:none;height:44px;border:1.5px solid #c5ced8;background:#fff;border-radius:999px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;gap:5px;color:#2b3642;white-space:nowrap}
-.chip .n{font-size:12px;color:var(--muted);background:#eef1f5;border-radius:8px;padding:0 6px}
-.chip.on{background:#e8f0fb;border-color:var(--navy);color:var(--navy);font-weight:700;box-shadow:inset 0 0 0 1px var(--navy)}
+/* 選取時只換顏色、不換字重：字重一變寬度就變，同一排後面的按鈕會被推走或換行 */
+.chip{flex:none;height:44px;border:1.5px solid #c5ced8;background:#fff;border-radius:999px;padding:0 10px;font-size:14px;display:inline-flex;align-items:center;gap:4px;color:#2b3642;white-space:nowrap}
+.chip .n{font-size:12px;color:var(--muted);background:#eef1f5;border-radius:8px;padding:0 5px}
+.chip.on{background:#e8f0fb;border-color:var(--navy);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .chip.g-men{border-color:var(--men)}.chip.g-men.on{background:var(--men)}
 .chip.g-women{border-color:var(--women)}.chip.g-women.on{background:var(--women)}
 .chip.g-kids{border-color:var(--kids)}.chip.g-kids.on{background:var(--kids)}
 .chip[data-g].on{color:#fff;box-shadow:none}.chip[data-g].on .n{background:rgba(255,255,255,.25);color:#fff}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
-.meta-row{display:flex;gap:8px;align-items:center}
-#activeCats{flex:1;min-width:0}
 .btn,select{flex:none;height:44px;min-width:44px;border:1.5px solid #c5ced8;background:#fff;border-radius:8px;padding:0 10px;font-size:14px;white-space:nowrap}
 .btn.has,.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
-#count{margin-top:-8px;font-size:16px;line-height:20px;color:var(--muted);white-space:nowrap}
-#count b{color:var(--navy)}
-.listcol{padding:10px}
-#cards{display:grid;gap:8px}
+/* ---- 上半：地圖（固定） ---- */
+#mappanel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:#fff;border-bottom:1px solid var(--line)}
+.maphead{display:flex;gap:8px;align-items:center;padding:4px 8px}
+.maphead .sp{flex:1}
+#infoBtn{font-size:20px;padding:0;color:var(--navy)}
+#mapstage{position:relative;flex:1;min-height:0;border-top:1px solid var(--line)}
+#vp,#v3d{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#vp{background:#e9eef4}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#stage img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.35);padding:0}
+.mk.dim{opacity:.18}
+.mk.hit{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--hit)}
+.mk.sel{background:var(--sel)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e65100;z-index:5}
+.mk .lbl{position:absolute;left:50%;bottom:130%;background:#fff;border:1.5px solid #e65100;border-radius:6px;padding:2px 6px;font-size:12px;white-space:nowrap;color:#222;font-weight:700;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.zoomctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px;z-index:6}
+.zoomctl button{width:44px;height:44px;border-radius:8px;border:1px solid #b0bec5;background:#fff;font-size:14px;font-weight:700;padding:0}
+#v3d{background:radial-gradient(ellipse at center,#f7f9fc,#dfe6ee)}
+#scene{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#v3d .fltag{position:absolute;left:0;top:0;z-index:4;background:var(--navy);color:#fff;font-weight:700;padding:2px 10px;border-radius:6px;font-size:16px;pointer-events:none}
+#lbl3d{position:absolute;left:0;top:0;z-index:5;background:#fff;border:1.5px solid #e65100;border-radius:6px;padding:2px 6px;font-size:12px;white-space:nowrap;color:#222;font-weight:700;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#no3d{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:var(--muted)}
+/* 角度滑桿：平常收起來，按「調整」才疊在立體視圖底部 */
+#ctl3d{position:absolute;left:0;right:60px;bottom:0;border-right:1px solid var(--line);border-radius:0 8px 0 0;z-index:7;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 10px 0;font-size:13px;line-height:17px;color:#333;background:rgba(255,255,255,.94);border-top:1px solid var(--line);touch-action:auto;cursor:default}
+#ctl3d label{display:flex;flex-direction:column;min-width:0}
+#ctl3d input{width:100%;height:44px;margin:0}
+#legendbar{display:flex;align-items:center;height:26px;border-top:1px solid var(--line);font-size:12px;line-height:16px;color:#444}
+#mapinfo{flex:none;padding:0 8px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;border-right:1px solid var(--line)}
+#mapinfo b{color:var(--ink)}
+#legend3d{flex:1;min-width:0;display:flex;gap:10px;padding:0 24px 0 8px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+#legend3d::-webkit-scrollbar{display:none}
+#legend3d span{flex:none;display:inline-flex;align-items:center;gap:3px}
+#legend3d .dot{width:9px;height:9px;border-radius:2px}
+/* ---- 篩選列（固定，高度不隨篩選變動） ---- */
+#listbar{flex:none;display:flex;flex-direction:column;gap:8px;padding:6px 8px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.05);z-index:2}
+.barrow{display:flex;gap:8px;align-items:center}
+#q{flex:1;min-width:0;width:0}
+#catEntry{width:64px;padding:0}
+#promoEntry{width:92px;padding:0;border-color:#c62828;color:#8e1c1c;font-weight:700}#promoEntry.has{background:#c62828;border-color:#c62828;color:#fff}#promoEntry.has.u{background:#4a5560;border-color:#4a5560}
+#reset{width:52px;padding:0}
+#filterRow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#filterRow::-webkit-scrollbar{display:none}
+#filterRow .chip{padding:0 8px;gap:3px}#filterRow .chip .n{padding:0 4px}
+/* ---- 下半：店家列表（自己捲動，右邊有一直看得到的卷軸） ---- */
+#listwrap{position:relative;flex:1 1 0;min-height:0;display:flex}
+#list{position:relative;flex:1;min-width:0;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 20px calc(10px + env(safe-area-inset-bottom)) 8px;scrollbar-width:none}
+#list::-webkit-scrollbar{display:none}
+#rail{position:absolute;right:0;top:0;bottom:0;width:16px;touch-action:none;background:#e6eaef;border-left:1px solid var(--line)}
+#thumb{position:absolute;left:4px;width:7px;top:0;min-height:36px;border-radius:4px;background:#7b8794}
+.listhead{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#count{flex:1;min-width:0;font-size:14px;line-height:20px;color:var(--muted)}
+#count b{color:var(--navy);font-size:16px}#count span{display:inline-block;white-space:nowrap}
+#cards,#selpin{display:grid;gap:8px}
+#selpin{margin-bottom:8px}
+.pinhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#8a4b00}
+#selClose{flex:none;width:44px;height:44px;border:0;background:none;font-size:18px;color:var(--muted)}
 #empty{padding:20px;color:#666}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.card.sel{outline:3px solid var(--sel);outline-offset:-1px}
+.card.sel{outline:3px solid var(--sel);outline-offset:-3px}
 .card .bar{height:5px}
-.card .body{padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.card .body{padding:8px 12px;display:flex;flex-direction:column;gap:5px}
 .card h3{margin:0;font-size:16px;line-height:1.35;overflow-wrap:break-word}
 .jp{font-size:13px;color:var(--muted);overflow-wrap:break-word}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
@@ -56,61 +104,25 @@ input[type=search]{width:100%;height:44px;padding:0 10px;border:1.5px solid #c5c
 details.more{font-size:14px;color:#444;overflow-wrap:anywhere}
 details.more summary{color:var(--muted);min-height:44px;display:flex;align-items:center}
 details.more summary::before{content:"▸ "}details.more[open] summary::before{content:"▾ "}
-.card .foot{margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card .foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .card .foot button{height:44px;padding:0 12px;border-radius:8px;border:1.5px solid var(--navy2);background:#fff;color:var(--navy2);font-size:14px;font-weight:700}
 .card .foot a{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;font-size:14px}
-footer.notes{padding:6px 12px 16px;font-size:14px;color:#444}
+.card .foot .morebtn{margin-left:auto;border-color:#c5ced8;color:var(--muted);font-weight:400}
+.morebox{font-size:14px;color:#444;overflow-wrap:anywhere}
+footer.notes{padding:10px 4px 6px;font-size:14px;color:#444}
 footer.notes summary{min-height:44px;display:flex;align-items:center}
 footer.notes .scroll{overflow-x:auto}
 footer.notes table{border-collapse:collapse;background:#fff;min-width:640px}
 footer.notes td,footer.notes th{border:1px solid var(--line);padding:4px 8px;text-align:left}
-.mobilebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
-.mobilebar button{flex:1;height:44px;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:15px}
-.mobilebar button.on{background:var(--navy);color:#fff}
-body.m-list{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
-body.m-list #mappanel{display:none}
-body.m-map{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
-body.m-map #listSticky,body.m-map .listcol,body.m-map footer.notes{display:none}
-#mappanel{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
-.maphead{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line)}
-.maphead .seg button{font-size:14px;padding:0 8px}
-#mapinfo{flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--muted);text-align:right}
-#mapinfo b{color:var(--ink)}
-#selcard{position:relative;padding:8px 52px 8px 10px;background:#fffdf5;border-bottom:1px solid var(--line);font-size:15px}
-#selcard h4{margin:0;font-size:16px}
-#selClose{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--muted)}
-#vp,#v3d{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
-#vp{background:#e9eef4}
-#stage{position:absolute;left:0;top:0;transform-origin:0 0}
-#stage img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
-.mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.35);padding:0}
-.mk.dim{opacity:.18}
-.mk.hit{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--hit)}
-.mk.sel{background:var(--sel)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e65100;z-index:5}
-.mk .lbl{position:absolute;left:50%;bottom:130%;background:#fff;border:1.5px solid #e65100;border-radius:6px;padding:2px 6px;font-size:12px;white-space:nowrap;color:#222;font-weight:700;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.zoomctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px;z-index:6}
-.zoomctl button{width:44px;height:44px;border-radius:8px;border:1px solid #b0bec5;background:#fff;font-size:14px;font-weight:700}
-#v3d{background:radial-gradient(ellipse at center,#f7f9fc,#dfe6ee)}
-#scene{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-#v3d .fltag{position:absolute;left:0;top:0;z-index:4;background:var(--navy);color:#fff;font-weight:700;padding:2px 10px;border-radius:6px;font-size:16px;pointer-events:none}
-#lbl3d{position:absolute;left:0;top:0;z-index:5;background:#fff;border:1.5px solid #e65100;border-radius:6px;padding:2px 6px;font-size:12px;white-space:nowrap;color:#222;font-weight:700;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-#no3d{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:var(--muted)}
-#legend3d{display:flex;flex-wrap:wrap;gap:2px 8px;padding:4px 10px;border-top:1px solid var(--line);font-size:12px;line-height:16px;color:#444}
-#legend3d span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-#legend3d .dot{width:9px;height:9px;border-radius:2px}
-#ctl3d{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px;font-size:14px;line-height:17px;color:#444}
-#ctl3d label{display:flex;flex-direction:column;min-width:0}
-#ctl3d input{width:100%;height:44px;margin:0}
-.map-foot-note{font-size:12px;line-height:18px;color:var(--muted);padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sheetBackdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4)}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:85vh;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+.sheet>*{flex:none}
 .sheet h2{margin:0;font-size:16px}
 .sheet .row,.legend{display:flex;flex-wrap:wrap;gap:8px}
 .sheet .btn{flex:1;font-size:15px}
 .sheet p{margin:0;font-size:14px}
 .legend{font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:4px}
-#promoEntry{border-color:#c62828;color:#8e1c1c;font-weight:700}#promoEntry.has{background:#c62828;border-color:#c62828;color:#fff}#promoEntry.has.u{background:#4a5560;border-color:#4a5560}
 .chip.p-v{border-color:#c62828;color:#8e1c1c}.chip.p-v.on{background:#c62828;border-color:#c62828;color:#fff;box-shadow:none}
 .chip.p-u{border-style:dashed;border-color:#6b7785}.chip.p-u.on{background:#4a5560;border:1.5px solid #4a5560;color:#fff;box-shadow:none}
 .chip[data-p].on .n{background:rgba(255,255,255,.25);color:#fff}
@@ -133,7 +145,6 @@ body.m-map #listSticky,body.m-map .listcol,body.m-map footer.notes{display:none}
 .pi .pp a{flex:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .pi .pw{font-size:13px;color:#5f6b7a}
 .promo details.more{margin-top:4px}.promo details.more summary{min-height:44px}
-#selcard .promo{margin-top:4px;font-size:13px}
 #facBox{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:14px;overflow-wrap:anywhere}
 #facBox summary{min-height:44px;padding:6px 12px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;line-height:1.4}
 #facBox summary::before{content:"▸";color:var(--muted)}#facBox[open] summary::before{content:"▾"}
@@ -141,63 +152,69 @@ body.m-map #listSticky,body.m-map .listcol,body.m-map footer.notes{display:none}
 #facBox .fi{border-top:1px solid var(--line);padding-top:6px}
 #facBox .fi a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
 #facBox p{margin:0}
-@media (max-width:360px){.seg button{padding:0 11px}.chip{padding:0 10px}.maphead .seg button{padding:0 7px}}
-@media (max-height:680px){.card .body{padding:6px 12px}}
+@media (max-width:379px){#filterRow .chip .n{display:none}}
 </style></head>
-<body class="m-list">
-<header class="top"><h1>三井 Outlet 仙台港 購買手冊</h1><button id="infoBtn" data-sheet="infoSheet" aria-label="說明與資料來源">ⓘ</button></header>
-<div id="listSticky">
- <input type="search" id="q" placeholder="搜尋店名、簡介、品牌、分類、編號">
+<body>
+<header class="top"><h1>三井 Outlet 仙台港 購買手冊</h1></header>
+<section id="mappanel" aria-label="樓層圖">
+ <div class="maphead">
+  <div class="seg" id="viewSeg"><button data-v="2d" class="on">平面圖</button><button data-v="3d">立體視圖</button></div>
+  <div class="seg" id="mapFloorSeg"><button data-f="1F" class="on">1F</button><button data-f="2F">2F</button></div>
+  <button class="btn hidden" id="ctlBtn" aria-expanded="false" aria-controls="ctl3d">調整</button>
+  <span class="sp"></span>
+  <button class="btn" id="infoBtn" data-sheet="infoSheet" aria-label="說明與資料來源">ⓘ</button>
+ </div>
+ <div id="mapstage">
+  <div id="vp">
+   <div id="stage"><img id="mapimg" alt="官方樓層圖"><div id="markers"></div></div>
+   <div class="zoomctl"><button id="zin" title="放大">＋</button><button id="zout" title="縮小">－</button><button id="zfit" title="回到全圖">全圖</button></div>
+  </div>
+  <div class="hidden" id="v3d">
+   <canvas id="scene" aria-label="立體視圖：兩層樓層圖與各店建築方塊"></canvas>
+   <span class="fltag" id="tag2">2F</span><span class="fltag" id="tag1">1F</span>
+   <span class="hidden" id="lbl3d"></span>
+   <div class="hidden" id="no3d">這個瀏覽器無法顯示立體視圖（WebGL 或 vendor/three.min.js 沒載入）。請改用平面圖。</div>
+   <div class="zoomctl"><button id="z3in" title="放大">＋</button><button id="z3out" title="縮小">－</button><button id="r3reset" title="重設角度與大小">重設</button></div>
+   <div class="hidden" id="ctl3d">
+    <label>左右旋轉 <input type="range" id="rz" min="-180" max="180" value="-18"></label>
+    <label>上下傾斜 <input type="range" id="rx" min="0" max="80" value="50"></label>
+    <label>樓層間距 <input type="range" id="gap" min="40" max="320" value="140"></label>
+   </div>
+  </div>
+ </div>
+ <div id="legendbar"><span id="mapinfo"></span><div id="legend3d"></div></div>
+</section>
+<div id="listbar">
+ <div class="barrow">
+  <input type="search" id="q" placeholder="搜尋店家" aria-label="搜尋店名、簡介、品牌、分類、編號">
+  <button class="btn" id="catEntry" data-sheet="catSheet">分類</button>
+  <button class="btn" id="promoEntry" data-sheet="promoSheet">促銷</button>
+  <button class="btn" id="reset">清除</button>
+ </div>
  <div id="filterRow">
   <div class="seg" id="floorSeg"><button data-f="" class="on">全部</button><button data-f="1F">1F</button><button data-f="2F">2F</button></div>
   <button class="chip g-men" data-g="男裝">男裝 <span class="n" id="nMen"></span></button>
   <button class="chip g-women" data-g="女裝">女裝 <span class="n" id="nWomen"></span></button>
   <button class="chip g-kids" data-g="童裝">童裝 <span class="n" id="nKids"></span></button>
  </div>
- <div class="meta-row">
-  <button class="btn" id="catEntry" data-sheet="catSheet">分類</button>
-  <button class="btn" id="promoEntry" data-sheet="promoSheet">促銷</button>
-  <div id="activeCats"></div>
-  <select id="sort" aria-label="排序"><option value="unit">樓層＋店舖編號</option><option value="no">官網一覽順序</option><option value="name">店名</option></select>
-  <button class="btn" id="reset">清除</button>
- </div>
- <div id="count"></div>
 </div>
-<section class="listcol"><details id="facBox"></details><div id="cards"></div><div id="empty" class="hidden">沒有符合的店家。</div></section>
-<aside id="mappanel">
- <div class="maphead">
-  <div class="seg" id="viewSeg"><button data-v="2d" class="on">平面圖</button><button data-v="3d">立體視圖</button></div>
-  <div class="seg" id="mapFloorSeg"><button data-f="1F" class="on">1F</button><button data-f="2F">2F</button></div>
-  <button class="btn" id="mapFilterBtn" data-sheet="filterSheet">篩選</button>
-  <span id="mapinfo"></span>
- </div>
- <div class="hidden" id="selcard"></div>
- <div id="vp">
-  <div id="stage"><img id="mapimg" alt="官方樓層圖"><div id="markers"></div></div>
-  <div class="zoomctl"><button id="zin" title="放大">＋</button><button id="zout" title="縮小">－</button><button id="zfit" title="回到全圖">全圖</button></div>
- </div>
- <div class="hidden" id="v3d">
-  <canvas id="scene" aria-label="立體視圖：兩層樓層圖與各店建築方塊"></canvas>
-  <span class="fltag" id="tag2">2F</span><span class="fltag" id="tag1">1F</span>
-  <span class="hidden" id="lbl3d"></span>
-  <div class="hidden" id="no3d">這個瀏覽器無法顯示立體視圖（WebGL 或 vendor/three.min.js 沒載入）。請改用平面圖。</div>
-  <div class="zoomctl"><button id="z3in" title="放大">＋</button><button id="z3out" title="縮小">－</button><button id="r3reset" title="重設角度與大小">重設</button></div>
- </div>
- <div class="hidden" id="legend3d"></div>
- <div class="hidden" id="ctl3d">
-  <label>左右旋轉 <input type="range" id="rz" min="-180" max="180" value="-18"></label>
-  <label>上下傾斜 <input type="range" id="rx" min="0" max="80" value="50"></label>
-  <label>樓層間距 <input type="range" id="gap" min="40" max="320" value="140"></label>
- </div>
- <div class="map-foot-note" id="mapnote"></div>
-</aside>
-<footer class="notes">
- <details><summary><b>已歇業／其他官方標示</b></summary>
- <div class="scroll"><table><tr><th>狀態</th><th>店名</th><th>官方日期</th><th>內容</th><th>來源</th></tr><tr><td>已歇業</td><td>Color box</td><td>2026/11/29（日）</td><td>「Color box」は、2026/11/29（日）をもちまして営業を終了いたしました。（官方頁原文店名誤植為「Color bxo」）</td><td><a href='https://mitsui-shopping-park.com/mop/sendai/openclose/3688703.html' target='_blank' rel='noopener'>來源</a></td></tr><tr><td>已歇業</td><td>アディダスゴルフ ファクトリーアウトレット</td><td>2026/12/6（日）</td><td>2026年12月6日（日）をもちまして閉店。高爾夫商品改由「アディダス ファクトリーアウトレット」繼續販售；該店舖區 12/12 起改為「アディダス クリアランスストア」。</td><td><a href='https://mitsui-shopping-park.com/mop/sendai/openclose/3706693.html' target='_blank' rel='noopener'>來源</a></td></tr><tr><td>樓層指南標示（非店家）</td><td>クローズショップ</td><td>查無</td><td>1F 樓層指南 9999 號位置，分類標示［期間限定ショップ］，名稱為「クローズショップ」，沒有店家頁連結。</td><td><a href='https://mitsui-shopping-park.com/mop/sendai/search/floor1f.html' target='_blank' rel='noopener'>來源</a></td></tr></table></div>
- <p>即將開幕：官方開幕・更新・歇業頁目前沒有公告。暫時休業：官方店家頁與公告未見標示。</p></details>
- <p>「男裝／女裝／童裝」：官網分類或官方介紹原文寫明者列入；「否／官方未提及」只表示官方資料沒寫。判定依據見各卡片「詳細」。分類依官網分類，一店可屬多類。中文簡介依官方介紹文字翻譯摘要。</p>
-</footer>
-<div class="mobilebar"><button id="mbList" class="on">店家列表</button><button id="mbMap">樓層圖</button></div>
+<div id="listwrap">
+ <main id="list" aria-label="店家列表">
+  <div id="listin">
+   <div class="listhead"><div id="count"></div><select id="sort" aria-label="排序"><option value="unit">樓層＋店舖編號</option><option value="no">官網一覽順序</option><option value="name">店名</option></select></div>
+   <details id="facBox"></details>
+   <div class="hidden" id="selpin"></div>
+   <div id="cards"></div><div id="empty" class="hidden">沒有符合的店家。</div>
+   <footer class="notes">
+    <details><summary><b>已歇業／其他官方標示</b></summary>
+    <div class="scroll"><table><tr><th>狀態</th><th>店名</th><th>官方日期</th><th>內容</th><th>來源</th></tr><tr><td>已歇業</td><td>Color box</td><td>2026/11/29（日）</td><td>「Color box」は、2026/11/29（日）をもちまして営業を終了いたしました。（官方頁原文店名誤植為「Color bxo」）</td><td><a href='https://mitsui-shopping-park.com/mop/sendai/openclose/3688703.html' target='_blank' rel='noopener'>來源</a></td></tr><tr><td>已歇業</td><td>アディダスゴルフ ファクトリーアウトレット</td><td>2026/12/6（日）</td><td>2026年12月6日（日）をもちまして閉店。高爾夫商品改由「アディダス ファクトリーアウトレット」繼續販售；該店舖區 12/12 起改為「アディダス クリアランスストア」。</td><td><a href='https://mitsui-shopping-park.com/mop/sendai/openclose/3706693.html' target='_blank' rel='noopener'>來源</a></td></tr><tr><td>樓層指南標示（非店家）</td><td>クローズショップ</td><td>查無</td><td>1F 樓層指南 9999 號位置，分類標示［期間限定ショップ］，名稱為「クローズショップ」，沒有店家頁連結。</td><td><a href='https://mitsui-shopping-park.com/mop/sendai/search/floor1f.html' target='_blank' rel='noopener'>來源</a></td></tr></table></div>
+    <p>即將開幕：官方開幕・更新・歇業頁目前沒有公告。暫時休業：官方店家頁與公告未見標示。</p></details>
+    <p>「男裝／女裝／童裝」：官網分類或官方介紹原文寫明者列入；「否／官方未提及」只表示官方資料沒寫。判定依據見各卡片「詳細」。分類依官網分類，一店可屬多類。中文簡介依官方介紹文字翻譯摘要。</p>
+   </footer>
+  </div>
+ </main>
+ <div id="rail" aria-hidden="true"><div id="thumb"></div></div>
+</div>
 <div class="hidden" id="sheetBackdrop"></div>
 <div class="sheet hidden" id="catSheet">
  <h2>分類（可複選）</h2>
@@ -216,29 +233,12 @@ body.m-map #listSticky,body.m-map .listcol,body.m-map footer.notes{display:none}
  <p><b>期間不明</b>＝官方有寫促銷但期間沒寫清楚，12/15 當天是否有效無法確定，<b>不算</b>在「12/15 有促銷」裡。</p>
  <div class="row"><button class="btn primary" data-close>完成</button></div>
 </div>
-<div class="sheet hidden" id="filterSheet">
- <h2>篩選</h2>
- <input type="search" id="q2" placeholder="搜尋店名、簡介、品牌、分類、編號">
- <div class="row">
-  <div class="seg" id="floorSeg2"><button data-f="" class="on">全部</button><button data-f="1F">1F</button><button data-f="2F">2F</button></div>
-  <button class="chip g-men" data-g="男裝">男裝 <span class="n"></span></button>
-  <button class="chip g-women" data-g="女裝">女裝 <span class="n"></span></button>
-  <button class="chip g-kids" data-g="童裝">童裝 <span class="n"></span></button>
- </div>
- <div class="row" id="promoRow2">
-  <button class="chip p-v" data-p="valid">12/15 有促銷 <span class="n"></span></button>
-  <button class="chip p-v" data-p="own">店家促銷 <span class="n"></span></button>
-  <button class="chip p-v" data-p="cond">只有條件式 <span class="n"></span></button>
-  <button class="chip p-u" data-p="unk">期間不明 <span class="n"></span></button>
- </div>
- <div class="row" id="filterCatGrid"></div>
- <div class="row"><button class="btn" id="reset2">清除篩選</button><button class="btn primary" data-close>完成</button></div>
-</div>
 <div class="sheet hidden" id="infoSheet">
  <h2>三井アウトレットパーク 仙台港　購買手冊</h2>
  <p>官方繁中頁名稱：MITSUI OUTLET PARK仙台港｜店家 <b>111</b> 家｜資料查詢 2026-12-13 05:41–05:44（台北時間）；樓層圖下載 06:03（台北時間）｜<a href="https://mitsui-shopping-park.com/mop/sendai/" target="_blank" rel="noopener">官方網站</a></p>
  <div class="legend" id="legend"></div>
  <p>標記位置＝官方樓層圖上印的該店舖編號文字位置（OCR 讀取座標後逐一人工核對）。點標記可看店家；點卡片的「在地圖定位」可在圖上找到該店。立體視圖裡每家有位置的店是一個方塊，放在同一個編號位置，顏色＝該店第一個官網分類；方塊的大小、高度只是示意，不代表實際店面。底圖：官方樓層圖 <a href="https://mitsui-shopping-park.com/mop/file/filer/sendai/floor/00009_1f.png" target="_blank" rel="noopener">1F</a>／<a href="https://mitsui-shopping-park.com/mop/file/filer/sendai/floor/00009_2f.png" target="_blank" rel="noopener">2F</a>。</p>
+ <p><b>操作</b>：上面的地圖固定不動，下面的店家列表自己捲。平面圖：單指拖曳移動、雙指縮放。立體視圖：單指拖曳旋轉、雙指縮放（放大後雙指一起移動可以平移）、「調整」可改角度與樓層間距。也可以按 ＋／－。點標記或建築，列表會捲到那家店；點列表的卡片，地圖上會標出那家店。</p>
  <p id="promoSrc"></p>
  <p id="nolist"></p>
  <div class="row"><button class="btn primary" data-close>關閉</button></div>
@@ -253,9 +253,9 @@ const el=id=>document.getElementById(id);
 const $$=s=>document.querySelectorAll(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let st={floor:'',g:new Set(),cats:new Set(),q:'',sort:'unit',promo:''};
-let sel=null, mapFloor='1F', view='2d', listY=0;
+let sel=null, mapFloor='1F', view='2d', noClick=0;
 const catChip=(c,tail)=>'<button class="chip" data-c="'+esc(c.jp)+'"><span class="dot" style="background:'+c.color+'"></span>'+esc(c.zh)+' '+tail+'</button>';
-el('catGrid').innerHTML=el('filterCatGrid').innerHTML=CATS.filter(c=>c.n>0).map(c=>catChip(c,'<span class="n">'+c.n+'</span>')).join('');
+el('catGrid').innerHTML=CATS.filter(c=>c.n>0).map(c=>catChip(c,'<span class="n">'+c.n+'</span>')).join('');
 $$('.chip[data-g] .n').forEach(n=>n.textContent=DATA.filter(r=>r[n.parentNode.dataset.g]==='是').length);
 el('legend').innerHTML=CATS.filter(c=>c.n>0).map(c=>'<span><i class="dot" style="background:'+c.color+'"></i>'+esc(c.zh)+'</span>').join('')+'<span><i class="dot" style="border-radius:50%;background:#fff;box-shadow:0 0 0 2px #e53935"></i>紅圈＝符合目前篩選</span><span><i class="dot" style="border-radius:50%;background:#ffb300"></i>選取的店</span>';
 // ---- 12/15 促銷（資料：PROMO，由 tools/build-promo-1215.js 從 data/promotions-1215/ 產生）
@@ -297,30 +297,38 @@ function cardHTML(r){
  +'<div class="tags"><span class="tag fl">'+esc(r['樓層'])+'</span>'+(r.unit&&r.unit!=='shop'?'<span class="tag unit">店舖編號 '+esc(r.unit)+'</span>':'')+tags+'</div>'
  +'<p class="desc">'+esc(r['中文簡介'])+'</p>'+promoHTML(r)
  +(r['備註']?'<div class="jp">備註：'+esc(r['備註'])+'</div>':'')
- +'<details class="more"><summary>詳細（判定依據、官方原文）</summary><div>'+esc(r['男女童判定依據'])+'</div><div>官方介紹：'+esc(r['官方介紹原文'])+'</div><div>品牌介紹：'+esc(r['官方品牌介紹原文'])+'</div><div>電話：'+esc(r['電話'])+'　營業時間：'+esc(r['營業時間'])+'</div><div>位置依據：'+esc(r.locBasis)+'</div></details>'
- +'<div class="foot">'+loc+'<a href="'+esc(r['官方店家頁'])+'" target="_blank" rel="noopener">官方店家頁</a></div>'
+ +'<div class="foot">'+loc+'<a href="'+esc(r['官方店家頁'])+'" target="_blank" rel="noopener">官方店家頁</a><button class="morebtn" data-more aria-expanded="false" aria-label="詳細（判定依據、官方原文）">詳細 ▸</button></div>'
+ +'<div class="morebox hidden"><div>'+esc(r['男女童判定依據'])+'</div><div>官方介紹：'+esc(r['官方介紹原文'])+'</div><div>品牌介紹：'+esc(r['官方品牌介紹原文'])+'</div><div>電話：'+esc(r['電話'])+'　營業時間：'+esc(r['營業時間'])+'</div><div>位置依據：'+esc(r.locBasis)+'</div></div>'
  +'</div></article>';
 }
 const filtering=()=>!!(st.floor||st.g.size||st.cats.size||st.q||st.promo);
-function render(){
+// top=true：篩選／排序變了，列表捲回最上面（不然會停在舊的捲動位置、看到不相干的店）
+function render(top){
  let L=DATA.filter(matches);
  if(st.sort==='unit')L.sort((a,b)=>a['樓層'].localeCompare(b['樓層'])||String(a.unit).localeCompare(String(b.unit),'ja',{numeric:true}));
  if(st.sort==='name')L.sort((a,b)=>a['日文店名'].localeCompare(b['日文店名'],'ja'));
  el('cards').innerHTML=L.map(cardHTML).join('');
  el('empty').classList.toggle('hidden',L.length>0);
  const f1=L.filter(r=>r['樓層']==='1F').length,f2=L.length-f1;
- el('count').innerHTML='符合 <b>'+L.length+'</b>/'+DATA.length+'（1F '+f1+'・2F '+f2+'）';
+ el('count').innerHTML='<span>符合 <b>'+L.length+'</b>/'+DATA.length+'</span><span>（1F '+f1+'・2F '+f2+'）</span>';
  // 篩選控制項（列表與地圖篩選面板共用 st）
- $$('#floorSeg button,#floorSeg2 button').forEach(b=>b.classList.toggle('on',b.dataset.f===st.floor));
+ $$('#floorSeg button').forEach(b=>b.classList.toggle('on',b.dataset.f===st.floor));
  $$('.chip[data-g]').forEach(b=>b.classList.toggle('on',st.g.has(b.dataset.g)));
  $$('.chip[data-p]').forEach(b=>b.classList.toggle('on',st.promo===b.dataset.p));
- el('activeCats').innerHTML=CATS.filter(c=>st.cats.has(c.jp)).map(c=>catChip(c,'✕')).join('');
  $$('.chip[data-c]').forEach(b=>b.classList.toggle('on',st.cats.has(b.dataset.c)));
  el('catEntry').textContent=st.cats.size?'分類 '+st.cats.size:'分類';
  el('catEntry').classList.toggle('has',st.cats.size>0);
  const pe=el('promoEntry');pe.textContent=st.promo?P_BTN[st.promo]+' '+DATA.filter(r=>pHit(r,st.promo)).length:'促銷';pe.classList.toggle('has',!!st.promo);pe.classList.toggle('u',st.promo==='unk');
- el('mapFilterBtn').classList.toggle('has',filtering());
- renderMarkers();
+ el('reset').classList.toggle('has',filtering());
+ if(top)el('list').scrollTop=0;
+ renderSel();renderMarkers();
+}
+// 選取的店：列表裡那張卡加黃框；被篩選排除時，在列表最上面另外放一張
+function renderSel(){
+ $$('#cards .card').forEach(c=>c.classList.toggle('sel',+c.dataset.id===sel));
+ const s=DATA.find(r=>r.id===sel),pin=el('selpin'),out=!!s&&!matches(s);
+ pin.classList.toggle('hidden',!out);
+ pin.innerHTML=out?'<div class="pinhead"><span>選取的店（不符合目前篩選）</span><button id="selClose" aria-label="取消選取">✕</button></div>'+cardHTML(s):'';
 }
 function markerHTML(r,scale){
  const hit=matches(r); const c=COLOR[primaryCat(r)]||'#607d8b';
@@ -335,30 +343,39 @@ function renderMarkers(){
  update3d();
  const n=f=>DATA.filter(r=>r['樓層']===f&&matches(r)).length;
  el('mapinfo').innerHTML=view==='3d'?('符合 1F <b>'+n('1F')+'</b>、2F <b>'+n('2F')+'</b>'):(mapFloor+' 符合 <b>'+n(mapFloor)+'</b>/'+DATA.filter(r=>r['樓層']===mapFloor).length);
- const s=DATA.find(r=>r.id===sel);
- el('selcard').classList.toggle('hidden',!s);
- if(s)el('selcard').innerHTML='<button id="selClose" aria-label="關閉">✕</button><h4>'+esc(s['中文店名'])+'</h4><div class="jp">'+esc(s['樓層'])+(s.unit&&s.unit!=='shop'?'　店舖編號 '+esc(s.unit):'')+'　'+esc(s['官網分類（中文，官方繁中頁）'])+'</div><div>'+esc(s['中文簡介'])+'</div>'+promoHTML(s,true)+(s.located?'':'<div style="color:#b71c1c">位置對不到：'+esc(s.locBasis)+'</div>');
 }
 // 平面圖 pan/zoom
 function applyT(){el('stage').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';renderMarkers()}
-function fit(){const vp=el('vp');const W=vp.clientWidth,H=vp.clientHeight;if(!W)return;const stg=el('stage');stg.style.width=IMG.w+'px';stg.style.height=IMG.h+'px';scale=Math.min(W/PLAN.w,H/PLAN.h);tx=(W-PLAN.w*scale)/2-PLAN.x*scale;ty=6-PLAN.y*scale;applyT()}
+function fit(){const vp=el('vp');const W=vp.clientWidth,H=vp.clientHeight;if(!W)return;const stg=el('stage');stg.style.width=IMG.w+'px';stg.style.height=IMG.h+'px';scale=Math.min(W/PLAN.w,H/PLAN.h);tx=(W-PLAN.w*scale)/2-PLAN.x*scale;ty=(H-PLAN.h*scale)/2-PLAN.y*scale;applyT()}
 function zoomAt(f,cx,cy){const ns=Math.max(0.2,Math.min(6,scale*f));tx=cx-(cx-tx)*ns/scale;ty=cy-(cy-ty)*ns/scale;scale=ns;applyT()}
 function focusShop(r){const vp=el('vp');const W=vp.clientWidth,H=vp.clientHeight;scale=Math.min(W,H)/IMG.w*2.6;tx=W/2-r.x*scale;ty=H/2-r.y*scale;applyT()}
 el('zin').onclick=()=>zoomAt(1.4,el('vp').clientWidth/2,el('vp').clientHeight/2);
 el('zout').onclick=()=>zoomAt(1/1.4,el('vp').clientWidth/2,el('vp').clientHeight/2);
 el('zfit').onclick=fit;
 el('vp').addEventListener('wheel',e=>{e.preventDefault();const b=el('vp').getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-b.left,e.clientY-b.top)},{passive:false});
-(function(){let d=null;const vp=el('vp');
- vp.addEventListener('pointerdown',e=>{if(e.target.closest('.mk,.zoomctl'))return;d={x:e.clientX,y:e.clientY,tx,ty};vp.setPointerCapture(e.pointerId)});
- vp.addEventListener('pointermove',e=>{if(!d)return;tx=d.tx+e.clientX-d.x;ty=d.ty+e.clientY-d.y;el('stage').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'});
- vp.addEventListener('pointerup',()=>{d=null});
+// 兩指的中點（相對於 box 左上角）與距離
+const mid2=(P,box)=>{const [a,b]=[...P.values()],R=box.getBoundingClientRect();return {x:(a.x+b.x)/2-R.left,y:(a.y+b.y)/2-R.top,d:Math.hypot(a.x-b.x,a.y-b.y)||1}};
+// 平面圖手勢：單指拖曳＝移動；雙指＝以兩指中點為中心縮放＋跟著中點移動
+(function(){let d=null,pin=null;const vp=el('vp'),P=new Map(),setT=()=>{el('stage').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'};
+ vp.addEventListener('pointerdown',e=>{if(e.target.closest('.zoomctl'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(P.size===2){d=null;pin=mid2(P,vp)}
+  else if(P.size===1&&!e.target.closest('.mk')){d={id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty};vp.setPointerCapture(e.pointerId)}});
+ vp.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pin&&P.size===2){const m=mid2(P,vp),ns=Math.max(0.2,Math.min(6,scale*m.d/pin.d));
+   tx=m.x-(pin.x-tx)*ns/scale;ty=m.y-(pin.y-ty)*ns/scale;scale=ns;pin=m;setT();return}
+  if(d&&d.id===e.pointerId){tx=d.tx+e.clientX-d.x;ty=d.ty+e.clientY-d.y;setT()}});
+ const up=e=>{if(!P.delete(e.pointerId))return;if(pin){pin=null;noClick=Date.now()+350;applyT()}d=null};
+ vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 })();
 function setMapFloor(f){mapFloor=f;[...el('mapFloorSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.f===f));el('mapimg').src=MAPS[f];fit()}
 function refit(){if(view==='3d')layout3d(true);else fit()}
 function setView(v){view=v;[...el('viewSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- el('vp').classList.toggle('hidden',v==='3d');el('v3d').classList.toggle('hidden',v!=='3d');el('ctl3d').classList.toggle('hidden',v!=='3d');el('legend3d').classList.toggle('hidden',v!=='3d');el('mapFloorSeg').classList.toggle('hidden',v==='3d');
- el('mapnote').textContent=v==='3d'?'點建築看店家；拖曳可旋轉。方塊大小僅為示意':'點標記看店家；可拖曳、縮放。圖例與說明見右上 ⓘ';
- refit();renderMarkers();}
+ el('vp').classList.toggle('hidden',v==='3d');el('v3d').classList.toggle('hidden',v!=='3d');el('mapFloorSeg').classList.toggle('hidden',v==='3d');el('ctlBtn').classList.toggle('hidden',v!=='3d');
+ el('legend3d').innerHTML=LEG_CATS+(v==='3d'?LEG_3D:LEG_2D);el('legend3d').scrollLeft=0;
+ // 計數文字的寬度以「沒篩選」時為準固定住，篩選後數字變短也不會讓旁邊的圖例左右跳
+ const mi=el('mapinfo');mi.style.minWidth='';refit();renderMarkers();if(!filtering())mi.style.minWidth=Math.ceil(mi.getBoundingClientRect().width)+'px';}
+function showCtl(on){el('ctl3d').classList.toggle('hidden',!on);el('ctlBtn').classList.toggle('has',on);el('ctlBtn').setAttribute('aria-expanded',on)}
+el('ctlBtn').onclick=()=>showCtl(el('ctl3d').classList.contains('hidden'));
 el('mapFloorSeg').onclick=e=>{if(e.target.dataset.f)setMapFloor(e.target.dataset.f)};
 el('viewSeg').onclick=e=>{if(e.target.dataset.v)setView(e.target.dataset.v)};
 // 立體視圖（Three.js r159，vendor/three.min.js）：兩層官方樓層圖＋每家有座標的店一個建築方塊，顏色＝主分類色
@@ -391,10 +408,10 @@ function init3d(){
    mesh.position.set(wx(r.x),0,wz(r.y));g.add(mesh);
    blds.push({r,f,s,m,mesh,g});
   });
-  floors[f]={g,mat};
+  floors[f]={g,mat,plane};
  });
  const pad=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:B3.pad}));pad.visible=false;scene.add(pad);
- return T3={renderer,scene,cam,floors,blds,pad,tgt:new THREE.Vector3(),dist:3000,W:0,H:0};
+ return T3={renderer,scene,cam,floors,blds,pad,tgt:new THREE.Vector3(),pan:new THREE.Vector3(),dist:3000,W:0,H:0};
 }
 // 依篩選與選取更新每個方塊：符合＝主分類色、原高；不符合＝灰色矮塊；選取＝加高＋黃色底座
 function update3d(){const T=T3;if(!T)return;const fl=filtering();
@@ -420,8 +437,8 @@ function union3d(){const T=T3,P=[],top=B3.h*B3.selK;
   [-1,1].forEach(i=>[-1,1].forEach(j=>[0,top].forEach(h=>P.push(px3d(i*FP.w/2,y+h,j*FP.h/2)))));
   const t=el(f==='1F'?'tag1':'tag2'),p=tagPt(f);P.push(p,[p[0]+t.offsetWidth,p[1]+t.offsetHeight])});
  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return {l:Math.min(...xs),t:Math.min(...ys),r:Math.max(...xs),b:Math.max(...ys)}}
-// 適配：聯集置中且四周離舞台邊 ≥12px。grow=true（進入立體、重設、視窗改變、選取）放到最大；否則只在超出時縮小。
-// 放大（zoom>1）時以適配結果為基準拉近，中心對準選取的店（沒有選取就對準場景中心）。
+// 適配：聯集置中且四周離舞台邊 ≥12.5px（多的 0.5 留給樓板邊線，畫出來的像素才會真的 ≥12）。grow=true（進入立體、重設、視窗改變、選取）放到最大；否則只在超出時縮小。
+// 放大（zoom>1）時以適配結果為基準拉近，中心對準選取的店（沒有選取就對準場景中心），再加上雙指拖出來的位移 T.pan。
 function layout3d(grow){const T=init3d(),S=el('v3d');if(!T||!S.clientWidth)return;
  const W=T.W=S.clientWidth,H=T.H=S.clientHeight,c=T.cam;
  T.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));T.renderer.setSize(W,H,false);c.aspect=W/H;c.updateProjectionMatrix();
@@ -429,8 +446,8 @@ function layout3d(grow){const T=init3d(),S=el('v3d');if(!T||!S.clientWidth)retur
  if(grow){T.dist=3000;T.tgt.set(0,0,0)}
  const wpp=()=>2*T.dist*Math.tan(c.fov*Math.PI/360)/H,X=new THREE.Vector3(),Y=new THREE.Vector3();
  for(let i=0;i<16;i++){
-  place3d(T.dist,T.tgt);const u=union3d(),k=Math.min((W-24)/(u.r-u.l),(H-24)/(u.b-u.t));
-  if(u.l>=12&&u.t>=12&&u.r<=W-12&&u.b<=H-12&&(!grow||k<1.003))break;
+  place3d(T.dist,T.tgt);const u=union3d(),k=Math.min((W-25)/(u.r-u.l),(H-25)/(u.b-u.t));
+  if(u.l>=12.5&&u.t>=12.5&&u.r<=W-12.5&&u.b<=H-12.5&&(!grow||k<1.003))break;
   X.setFromMatrixColumn(c.matrixWorld,0);Y.setFromMatrixColumn(c.matrixWorld,1);
   T.tgt.addScaledVector(X,-(W/2-(u.l+u.r)/2)*wpp()).addScaledVector(Y,(H/2-(u.t+u.b)/2)*wpp());
   if(grow)T.dist/=k*0.999;else if(k<1.002)T.dist/=Math.min(k,1)*0.999;
@@ -438,7 +455,7 @@ function layout3d(grow){const T=init3d(),S=el('v3d');if(!T||!S.clientWidth)retur
  update3d();}
 function draw3d(){const T=T3;if(!T||!T.W)return;
  const s=T.blds.find(b=>b.state&&b.state.sel);
- if(zoom>1){const t=T.tgt.clone();if(s)t.set(s.mesh.position.x,s.g.position.y,s.mesh.position.z);place3d(T.dist/zoom,t)}else place3d(T.dist,T.tgt);
+ if(zoom>1){const t=T.tgt.clone();if(s)t.set(s.mesh.position.x,s.g.position.y,s.mesh.position.z);place3d(T.dist/zoom,t.add(T.pan))}else place3d(T.dist,T.tgt);
  T.renderer.render(T.scene,T.cam);
  ['1F','2F'].forEach(f=>{const p=tagPt(f);el(f==='1F'?'tag1':'tag2').style.transform='translate('+p[0]+'px,'+p[1]+'px)'});
  const lb=el('lbl3d');lb.classList.toggle('hidden',!s);
@@ -449,58 +466,92 @@ function pick3d(cx,cy){const T=T3;if(!T)return null;const R=el('scene').getBound
  const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(x/T.W*2-1,1-y/T.H*2),T.cam);
  const hit=ray.intersectObjects(T.blds.map(b=>b.mesh))[0];if(hit)return T.blds.find(b=>b.mesh===hit.object).r.id;
  let best=null,bd=20;T.blds.forEach(b=>{const p=px3d(b.mesh.position.x,b.g.position.y+b.state.h,b.mesh.position.z),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=b.r.id}});return best}
-function setZoom(z){zoom=Math.max(1,Math.min(6,z));if(zoom===1)layout3d(true);else draw3d()}
+function setZoom(z){zoom=Math.max(1,Math.min(6,z));if(zoom===1){if(T3)T3.pan.set(0,0,0);layout3d(true)}else draw3d()}
+// 兩指中點底下那個東西（建築或樓板）比相機對準的點遠多少（沿視線方向；沒打中東西就當 0）
+function depth3d(px,py){const T=T3;if(!T||!T.W)return 0;const c=T.cam,ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(px/T.W*2-1,1-py/T.H*2),c);
+ const hit=ray.intersectObjects(T.blds.map(b=>b.mesh).concat(T.floors['1F'].plane,T.floors['2F'].plane))[0];if(!hit)return 0;
+ return hit.point.sub(c.position).dot(c.getWorldDirection(new THREE.Vector3()))-T.dist/zoom}
+// 雙指／滾輪縮放：f＝倍率變化，(px,py)＝兩指中點（舞台內像素），(mx,my)＝中點這一步移動了多少，dz＝depth3d() 的結果。
+// 縮放時讓中點底下的東西留在中點底下；中點移動時那個東西跟著手指走。
+function pinch3d(f,px,py,mx,my,dz){const T=T3;if(!T||!T.W)return;
+ const nz=Math.max(1,Math.min(6,zoom*f)),c=T.cam,k=2*Math.tan(c.fov*Math.PI/360)/T.H,D0=T.dist/zoom,D1=T.dist/nz,wm=k*Math.max(D1*.2,D1+(dz||0));
+ const X=new THREE.Vector3().setFromMatrixColumn(c.matrixWorld,0),Y=new THREE.Vector3().setFromMatrixColumn(c.matrixWorld,1);
+ T.pan.addScaledVector(X,(px-T.W/2)*k*(D0-D1)-mx*wm).addScaledVector(Y,-(py-T.H/2)*k*(D0-D1)+my*wm).clampLength(0,900);
+ zoom=nz;if(zoom===1)T.pan.set(0,0,0);draw3d()}
 ['rz','rx','gap'].forEach(id=>el(id).oninput=()=>{rz=+el('rz').value;rx=+el('rx').value;gap=+el('gap').value;layout3d()});
-el('r3reset').onclick=()=>{({rx,rz,gap}=R0);zoom=1;el('rz').value=rz;el('rx').value=rx;el('gap').value=gap;layout3d(true)};
+el('r3reset').onclick=()=>{({rx,rz,gap}=R0);zoom=1;if(T3)T3.pan.set(0,0,0);el('rz').value=rz;el('rx').value=rx;el('gap').value=gap;layout3d(true)};
 el('z3in').onclick=()=>setZoom(zoom*1.5);el('z3out').onclick=()=>setZoom(zoom/1.5);
-(function(){let d=null;const v=el('v3d');
- v.addEventListener('pointerdown',e=>{if(e.target.closest('.zoomctl'))return;d={x:e.clientX,y:e.clientY,rx,rz,moved:false};v.setPointerCapture(e.pointerId)});
- v.addEventListener('pointermove',e=>{if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.moved=true;
+// 立體視圖手勢：單指拖曳＝旋轉、單指點一下＝選店；雙指＝縮放（1～6 倍）＋平移，雙指放開不會誤選店
+(function(){let d=null,pin=null;const v=el('v3d'),P=new Map();
+ v.addEventListener('pointerdown',e=>{if(e.target.closest('.zoomctl,#ctl3d'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(P.size===1){d={id:e.pointerId,x:e.clientX,y:e.clientY,rx,rz,moved:false};v.setPointerCapture(e.pointerId)}
+  else if(P.size===2){if(d&&d.moved)layout3d();d=null;pin=mid2(P,v);pin.dz=depth3d(pin.x,pin.y)}});
+ v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pin&&P.size===2){const m=mid2(P,v);m.dz=pin.dz;pinch3d(m.d/pin.d,m.x,m.y,m.x-pin.x,m.y-pin.y,pin.dz);pin=m;return}
+  if(!d||d.id!==e.pointerId)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.moved=true;
   rz=Math.max(-180,Math.min(180,d.rz+(e.clientX-d.x)*0.4));rx=Math.max(0,Math.min(80,d.rx-(e.clientY-d.y)*0.3));el('rz').value=rz;el('rx').value=rx;layout3d()});
- v.addEventListener('pointerup',e=>{if(!d)return;const tap=!d.moved;d=null;if(tap){const id=pick3d(e.clientX,e.clientY);if(id!=null)selectShop(id)}else layout3d()});
- v.addEventListener('pointercancel',()=>{d=null});
+ v.addEventListener('pointerup',e=>{if(!P.delete(e.pointerId))return;
+  if(pin){pin=null;if(zoom===1)layout3d(true);return}
+  if(!d||d.id!==e.pointerId)return;const tap=!d.moved;d=null;if(tap){const id=pick3d(e.clientX,e.clientY);if(id!=null)selectShop(id,true)}else layout3d()});
+ v.addEventListener('pointercancel',e=>{P.delete(e.pointerId);d=null;if(pin){pin=null;if(zoom===1)layout3d(true)}});
+ v.addEventListener('wheel',e=>{if(e.target.closest('#ctl3d'))return;e.preventDefault();const R=v.getBoundingClientRect();pinch3d(e.deltaY<0?1.15:1/1.15,e.clientX-R.left,e.clientY-R.top,0,0,0);if(zoom===1)layout3d(true)},{passive:false});
 })();
-el('legend3d').innerHTML=CATS.filter(c=>c.n>0).map(c=>'<span><i class="dot" style="background:'+c.color+'"></i>'+esc(c.zh)+'</span>').join('')+'<span><i class="dot" style="background:'+B3.dim+';height:5px"></i>灰色矮塊＝不符合篩選</span><span><i class="dot" style="background:'+B3.pad+'"></i>黃色底座＝選取的店</span>';
+// 地圖下面那一行圖例（可左右滑）：分類色＋目前視圖的兩個標示
+const LEG_CATS=CATS.filter(c=>c.n>0).map(c=>'<span><i class="dot" style="background:'+c.color+'"></i>'+esc(c.zh)+'</span>').join('');
+const LEG_3D='<span><i class="dot" style="background:'+B3.dim+';height:5px"></i>灰色矮塊＝不符合篩選</span><span><i class="dot" style="background:'+B3.pad+'"></i>黃色底座＝選取的店</span>';
+const LEG_2D='<span><i class="dot" style="border-radius:50%;background:#fff;box-shadow:0 0 0 2px #e53935"></i>紅圈＝符合目前篩選</span><span><i class="dot" style="border-radius:50%;background:#ffb300"></i>選取的店</span>';
 // 檢查腳本用：讀出每個方塊的狀態、畫面位置與實際畫出來的像素
 window.__3d={
- info:()=>{const T=init3d();if(!T)return null;const u=union3d();return {three:THREE.REVISION,W:T.W,H:T.H,rx,rz,gap,zoom,dist:T.dist,pad:{left:u.l,top:u.t,right:T.W-u.r,bottom:T.H-u.b},padVisible:T.pad.visible,
+ info:()=>{const T=init3d();if(!T)return null;const u=union3d();return {three:THREE.REVISION,W:T.W,H:T.H,rx,rz,gap,zoom,dist:T.dist,camDist:T.cam.position.distanceTo(T.tgt),pan:T.pan.toArray(),pad:{left:u.l,top:u.t,right:T.W-u.r,bottom:T.H-u.b},padVisible:T.pad.visible,
   buildings:T.blds.map(b=>({id:b.r.id,floor:b.f,s:b.s,img:[b.mesh.position.x+FP.x+FP.w/2,b.mesh.position.z+FP.y+FP.h/2],top:'#'+b.m[0].color.getHexString(),...b.state}))}},
  screen:id=>{const T=T3,b=T.blds.find(b=>b.r.id===id),R=el('scene').getBoundingClientRect(),p=px3d(b.mesh.position.x,b.g.position.y+b.state.h,b.mesh.position.z);return [p[0]+R.left,p[1]+R.top]},
  pick:(x,y)=>pick3d(x,y),
  pixel:(cx,cy)=>{const T=T3,R=el('scene').getBoundingClientRect(),gl=T.renderer.getContext(),k=T.renderer.getPixelRatio(),px=new Uint8Array(4);
   T.renderer.render(T.scene,T.cam);gl.readPixels(Math.round((cx-R.left)*k),Math.round((T.H-(cy-R.top))*k),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return [...px]}
 };
-// 列表⇄地圖
-function showMobile(which){const map=which==='map';if(map&&!document.body.classList.contains('m-map'))listY=scrollY;
- document.body.classList.toggle('m-map',map);document.body.classList.toggle('m-list',!map);el('mbMap').classList.toggle('on',map);el('mbList').classList.toggle('on',!map);
- if(map)refit();else scrollTo(0,listY)}
-el('mbList').onclick=()=>showMobile('list');el('mbMap').onclick=()=>showMobile('map');
-function selectShop(id){sel=id;render();if(view==='3d')layout3d(true)}
-function locate(id){const r=DATA.find(x=>x.id===id);sel=id;showMobile('map');render();
- if(view==='2d'){setMapFloor(r['樓層']);focusShop(r)}else layout3d(true)}
+// 選店。fromMap＝從地圖點的：把列表捲到那張卡；從列表點的就不動列表，只在地圖上標出來（平面圖會切到那一層）
+function selectShop(id,fromMap){sel=id;const r=DATA.find(x=>x.id===id);if(T3)T3.pan.set(0,0,0);
+ if(r&&r.located&&view==='2d'&&r['樓層']!==mapFloor)setMapFloor(r['樓層']);
+ renderSel();renderMarkers();if(view==='3d')layout3d(true);
+ if(fromMap&&r){const c=el('selpin').querySelector('.card')||el('card-'+id);if(c)el('list').scrollTop=c.getBoundingClientRect().top-el('listin').getBoundingClientRect().top-4}}
+function locate(id){const r=DATA.find(x=>x.id===id);selectShop(id);
+ if(view==='2d'){setMapFloor(r['樓層']);focusShop(r)}}
+// 列表的卷軸：手機瀏覽器的原生卷軸停下來就會消失，所以自己畫一條一直看得到的，也可以直接拖
+(function(){const L=el('list'),rail=el('rail'),th=el('thumb');let g=null;
+ const geo=()=>{const H=rail.clientHeight,sh=L.scrollHeight,ch=L.clientHeight,h=Math.max(36,Math.min(H,H*ch/sh));return {H,h,max:Math.max(1,sh-ch)}};
+ const upd=()=>{const m=geo();th.style.height=m.h+'px';th.style.transform='translateY('+(m.H-m.h)*Math.min(1,L.scrollTop/m.max)+'px)'};
+ L.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+ if(window.ResizeObserver)new ResizeObserver(upd).observe(el('listin'));
+ rail.addEventListener('pointerdown',e=>{const m=geo(),y=e.clientY-rail.getBoundingClientRect().top,t=(m.H-m.h)*Math.min(1,L.scrollTop/m.max);
+  g={off:y>=t&&y<=t+m.h?y-t:m.h/2};rail.setPointerCapture(e.pointerId);move(e)});
+ const move=e=>{if(!g)return;const m=geo();L.scrollTop=(e.clientY-rail.getBoundingClientRect().top-g.off)/Math.max(1,m.H-m.h)*m.max};
+ rail.addEventListener('pointermove',move);rail.addEventListener('pointerup',()=>{g=null});rail.addEventListener('pointercancel',()=>{g=null});
+ window.__listbar=upd;
+})();
 function sheet(id){$$('.sheet').forEach(s=>s.classList.toggle('hidden',s.id!==id));el('sheetBackdrop').classList.toggle('hidden',!id)}
-function toggle(set,v){if(set.has(v))set.delete(v);else set.add(v);render()}
+function toggle(set,v){if(set.has(v))set.delete(v);else set.add(v);render(true)}
 document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
  if(b=t('[data-sheet]'))return sheet(b.dataset.sheet);
  if(t('[data-close],#sheetBackdrop'))return sheet();
  if(t('#selClose'))return selectShop(null);
- if(b=t('.mk'))return selectShop(+b.dataset.id);
+ if(b=t('.mk')){if(Date.now()<noClick)return;return selectShop(+b.dataset.id,true)}
+ if(b=t('[data-more]')){const m=b.closest('.card').querySelector('.morebox'),open=m.classList.toggle('hidden');b.textContent=open?'詳細 ▸':'詳細 ▾';b.setAttribute('aria-expanded',!open);return}
  if(b=t('[data-loc]'))return locate(+b.dataset.loc);
  if(b=t('.chip[data-g]'))return toggle(st.g,b.dataset.g);
  if(b=t('.chip[data-c]'))return toggle(st.cats,b.dataset.c);
- if(b=t('.chip[data-p]')){st.promo=st.promo===b.dataset.p?'':b.dataset.p;return render()}
- if(b=t('#floorSeg button,#floorSeg2 button')){st.floor=b.dataset.f;if(st.floor&&view==='2d')setMapFloor(st.floor);return render()}
- if(t('#reset,#reset2')){st={floor:'',g:new Set(),cats:new Set(),q:'',sort:st.sort,promo:''};sel=null;el('q').value=el('q2').value='';return render()}
- if((b=t('.card'))&&!t('a,details'))selectShop(+b.dataset.id);
+ if(b=t('.chip[data-p]')){st.promo=st.promo===b.dataset.p?'':b.dataset.p;return render(true)}
+ if(b=t('#floorSeg button')){st.floor=b.dataset.f;if(st.floor&&view==='2d')setMapFloor(st.floor);return render(true)}
+ if(t('#reset')){st={floor:'',g:new Set(),cats:new Set(),q:'',sort:st.sort,promo:''};sel=null;el('q').value='';return render(true)}
+ if((b=t('.card'))&&!t('a,button,details'))selectShop(sel===+b.dataset.id?null:+b.dataset.id);
 });
-['q','q2'].forEach(id=>el(id).addEventListener('input',e=>{el('q').value=el('q2').value=e.target.value;st.q=e.target.value.trim().toLowerCase();render()}));
-el('sort').onchange=()=>{st.sort=el('sort').value;render()};
+el('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render(true)});
+el('sort').onchange=()=>{st.sort=el('sort').value;render(true)};
 window.addEventListener('resize',refit);
 // init
 $$('.chip[data-p] .n').forEach(n=>n.textContent=DATA.filter(r=>pHit(r,n.parentNode.dataset.p)).length);
 (function(){const c=PROMO.counts,name=k=>DATA.filter(r=>(pOf(r)||{}).s===k).map(r=>esc(r['日文店名'])).join('、');
  el('facBox').innerHTML='<summary><b>'+PROMO.dateLabel+'促銷</b><span>當天有效 <b>'+(c.own+c.cond)+'</b> 家（店家促銷 '+c.own+'・只有條件式 '+c.cond+'）</span><span>期間不明 '+c.unk+' 家</span><span>全館條件式優惠 '+PROMO.fac.length+' 項</span></summary><div class="fb">'
- +'<p>以 '+PROMO.date+'（週二，東京時間）當天為準；官方資料重抓 '+PROMO.refetch+'。促銷內容、條件、期間都是官方日文原文。各店卡片有標示；上方紅框「促銷」按鈕可篩選（12/15 有促銷／店家促銷／只有條件式／期間不明）。</p>'
+ +'<p>以 '+PROMO.date+'（週二，東京時間）當天為準；官方資料重抓 '+PROMO.refetch+'。促銷內容、條件、期間都是官方日文原文。各店卡片有標示；搜尋框旁邊紅框的「促銷」按鈕可篩選（12/15 有促銷／店家促銷／只有條件式／期間不明）。</p>'
  +'<p><span class="pb unk">期間不明</span> '+c.unk+' 家：官方有寫促銷但沒寫清楚期間（多為需登入才看得到期間的會員優惠券），<b>不算</b>當天確定有促銷。</p>'
  +'<p>不計入促銷：'+name('ended')+'（12/15 前結束）；'+name('unclear')+'（官方未明示是否為促銷，期間不明）；'+name('workshop')+'（免費工作坊）。其餘 '+c.none+' 家官方頁沒寫促銷。</p>'
  +PROMO.fac.map(f=>'<div class="fi" data-fac="'+f.id+'"><div class="pl"><span class="pb cond">全館・條件式</span> <b>'+esc(f.name)+'</b></div><div>'+esc(f.body)+'</div><div>期間：'+esc(f.p)+'</div><div class="pw">'+esc(f.scope)+'</div><a href="'+esc(f.u)+'" target="_blank" rel="noopener">官方來源</a></div>').join('')+'</div>';
